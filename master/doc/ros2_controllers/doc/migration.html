@@ -75,6 +75,8 @@
 <li class="toctree-l4"><a class="reference internal" href="#diff-drive-controller">diff_drive_controller</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#mecanum-drive-controller">mecanum_drive_controller</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#omni-wheel-drive-controller">omni_wheel_drive_controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#tricycle-steering-controller">tricycle_steering_controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#tricycle-controller">tricycle_controller</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../control_toolbox/doc/migration.html">control_toolbox</a></li>
@@ -201,6 +203,43 @@ Anchoring to the measured position stepped the command backward by the following
 <li><p>For using node namespace as tf prefix: Set <code class="docutils literal notranslate"><span class="pre">tf_frame_prefix:=&quot;~&quot;</span></code>, where the (“~”) character is substituted with node namespace. (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/pull/2073">#2073</a>).</p></li>
 </ul>
 </section>
+<section id="tricycle-steering-controller">
+<h2>tricycle_steering_controller<a class="headerlink" href="#tricycle-steering-controller" title="Link to this heading"></a></h2>
+<ul>
+<li><p>Use tricycle_steering_controller instead of tricycle_controller for single-drive tricycle steering (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/pull/1695">#1695</a>).
+Necessary changes can be found <a class="reference external" href="https://github.com/ros-controls/gz_ros2_control/pull/865/changes">here</a> and are summarized in the following:</p>
+<ul class="simple">
+<li><p>ROS parameters</p></li>
+</ul>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># parameters to be changed from tricycle_controller</span>
+<span class="nt">traction_joint_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">traction_joint</span>
+<span class="nt">steering_joint_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">steering_joint</span>
+<span class="nt">wheel_radius</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.3</span>
+<span class="nt">cmd_vel_timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">500</span>
+
+<span class="c1"># to tricycle_steering_controller</span>
+<span class="nt">traction_joints_names</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"traction_joint"</span><span class="p p-Indicator">]</span>
+<span class="nt">steering_joints_names</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"steering_joint"</span><span class="p p-Indicator">]</span>
+<span class="nt">traction_wheels_radius</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.3</span>
+<span class="nt">reference_timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span><span class="w"> </span><span class="c1"># In seconds.</span>
+<span class="nt">reduce_wheel_speed_until_steering_reached</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w"> </span><span class="c1"># is default false</span>
+
+<span class="c1"># remove parameters</span>
+<span class="nt">odom_only_twist</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="nt">publish_ackermann_command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>ROS command topic changed from <code class="docutils literal notranslate"><span class="pre">/tricycle_controller/cmd_vel</span></code> to <code class="docutils literal notranslate"><span class="pre">/tricycle_controller/reference</span></code>.</p></li>
+<li><p>Limiters: While tricycle_controller had limiters of the command interfaces does tricycle_steering_controller instead have limiters for the reference velocity. Update the URDF to enforce command limits from the ressource_manager, and add <code class="docutils literal notranslate"><span class="pre">limits.angular.z</span></code> and <code class="docutils literal notranslate"><span class="pre">limits.linear.x</span></code> if necessary.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="tricycle-controller">
+<h2>tricycle_controller<a class="headerlink" href="#tricycle-controller" title="Link to this heading"></a></h2>
+<p>See tricycle_steering_controller above.</p>
+</section>
 </section>
 
 
@@ -239,7 +278,7 @@ Anchoring to the measured position stepped the command backward by the following
     <dl>
       <dt>Stable Releases</dt>
         <dd><a href="../../../../lyrical/doc/ros2_controllers/doc/migration.html">Lyrical (latest)</a></dd><br>
-        <dd><a href="../../../../kilted/doc/ros2_controllers/doc/migration.html">Kilted</a></dd><br>
+        
         <dd><a href="../../../../jazzy/doc/ros2_controllers/doc/migration.html">Jazzy</a></dd><br>
         
         <dd><a href="../../../../humble/doc/ros2_controllers/doc/migration.html">Humble</a></dd><br>
@@ -248,6 +287,7 @@ Anchoring to the measured position stepped the command backward by the following
     </dl>
     <dl>
       <dt>End-of-Life</dt>
+        <dd><a href="../../../../kilted/doc/ros2_controllers/doc/migration.html">Kilted</a></dd><br>
         <dd><a href="../../../../iron/doc/ros2_controllers/doc/migration.html">Iron</a></dd><br>
         <dd><a href="../../../../galactic/index.html">Galactic</a></dd><br>
         <dd><a href="../../../../foxy/index.html">Foxy</a></dd><br>

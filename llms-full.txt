@@ -101,7 +101,7 @@ General discussions
 
 ======================================================================
 
-Built on 2026-11-29 at 05:39 GMT
+Built on 2026-11-29 at 18:08 GMT
 
 
 
@@ -19485,6 +19485,48 @@ omni_wheel_drive_controller
   (#2073).
 
 
+tricycle_steering_controller
+============================
+
+* Use tricycle_steering_controller instead of tricycle_controller for
+  single-drive tricycle steering (#1695). Necessary changes can be
+  found here and are summarized in the following:
+
+  * ROS parameters
+
+     # parameters to be changed from tricycle_controller
+     traction_joint_name: traction_joint
+     steering_joint_name: steering_joint
+     wheel_radius: 0.3
+     cmd_vel_timeout: 500
+
+     # to tricycle_steering_controller
+     traction_joints_names: ["traction_joint"]
+     steering_joints_names: ["steering_joint"]
+     traction_wheels_radius: 0.3
+     reference_timeout: 0.5 # In seconds.
+     reduce_wheel_speed_until_steering_reached: true # is default false
+
+     # remove parameters
+     odom_only_twist: false
+     publish_ackermann_command: true
+
+  * ROS command topic changed from "/tricycle_controller/cmd_vel" to
+    "/tricycle_controller/reference".
+
+  * Limiters: While tricycle_controller had limiters of the command
+    interfaces does tricycle_steering_controller instead have limiters
+    for the reference velocity. Update the URDF to enforce command
+    limits from the ressource_manager, and add "limits.angular.z" and
+    "limits.linear.x" if necessary.
+
+
+tricycle_controller
+===================
+
+See tricycle_steering_controller above.
+
+
 
 ==================================================
 source page: doc/ros2_controllers/doc/mobile_robot_kinematics.txt
@@ -20166,6 +20208,8 @@ steering_controllers_library
 
 * Set odometry service added to be used at runtime. (#2244).
 
+* Kinematics for single-drive tricycle added. (#1695).
+
 
 magnetometer_broadcaster
 ========================
@@ -20173,6 +20217,20 @@ magnetometer_broadcaster
 New package to broadcast "sensor_msgs/msg/MagneticField" from state
 interfaces defined by the "semantic_components::MagneticFieldSensor".
 (#2214)
+
+
+tricycle_controller
+===================
+
+* Deprecated in favor of the new tricycle_steering_controller.
+  (#1695).
+
+
+tricycle_steering_controller
+============================
+
+* Added drop-in replacement for tricycle_controller (single-drive
+  tricycle). (#1695).
 
 
 position_controllers, velocity_controllers, effort_controllers
@@ -24642,7 +24700,7 @@ Currently implemented kinematics
 
 * Bicycle - with one steering and one drive joints;
 
-* Tricycle - with one steering and two drive joints;
+* Tricycle - with one steering and one or two drive joints;
 
 * Ackermann - with two steering and two drive joints.
 
@@ -24871,6 +24929,11 @@ source page: doc/ros2_controllers/tricycle_controller/doc/userdoc.txt
 tricycle_controller
 *******************
 
+Note:
+
+  This controller is deprecated and will be removed in a future
+  release. Please use the tricycle_steering_controller instead.
+
 Controller for mobile robots with a single double-actuated wheel,
 including traction and steering. An example is a tricycle robot with
 the actuated wheel in the front and two trailing wheels on the rear
@@ -25066,11 +25129,15 @@ tricycle_steering_controller
 ****************************
 
 This controller implements the kinematics with two axes and three
-wheels, where two wheels on an axis are fixed (traction/drive), and
-the wheel on the other axis is steerable.
+wheels.
 
-The controller expects to have two commanding joints for traction, one
-for each fixed wheel and one commanding joint for steering.
+Two possible configurations are supported: 1. Dual-Traction: Two
+wheels on an axis are fixed (traction/drive), and the wheel on the
+other axis is steerable. The controller expects to have two commanding
+joints for traction, one for each fixed wheel and one commanding joint
+for steering. 2. Single-Traction: A single traction wheel, which is
+also steerable. The controller expects a single command joint for
+traction and one commanding joint for steering.
 
 For more details on controller's execution and interfaces check the
 Steering Controller Library.
@@ -25089,13 +25156,10 @@ Additionally to the parameters of the Steering Controller Library,
 this controller adds the following parameters:
 
 traction_track_width (double)
-   Axle track
+   Axle track, only for dual-traction configuration. Distance between
+   the two traction wheels.
 
    Default:  0.0
-
-   Constraints:
-
-      * greater than 0.0
 
 wheelbase (double)
    Distance between front and rear wheels. For details see:
