@@ -241,7 +241,7 @@ smv_branch_whitelist = r"^(foxy|galactic|humble|iron|jazzy|kilted|lyrical|"+ bas
 smv_released_pattern = r"^refs/(heads|remotes/[^/]+)/(foxy|galactic|humble|iron|jazzy|kilted|lyrical).*$"
 smv_remote_whitelist = r"^(origin)$"
 smv_latest_version = "lyrical"
-smv_eol_versions = ["foxy", "galactic", "iron"]
+smv_eol_versions = ["foxy", "galactic", "iron", "kilted"]
 
 distro_full_names = {
     "foxy": "Foxy Fitzroy",
