@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MuJoCo ROS 2 Control Plugins &mdash; ROS2_Control: Humble Nov 2026 documentation</title>
+  <title>MuJoCo ROS 2 Control Plugins &mdash; ROS2_Control: Humble Dec 2026 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -19,7 +19,7 @@
     <link rel="canonical" href="https://control.ros.org/rolling//humble/doc/mujoco_ros2_control/mujoco_ros2_control_plugins/doc/plugins.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=f246fdea"></script>
+      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -715,6 +715,9 @@ An unknown or non-free-joint name here fails plugin initialization.</p></td>
 <p>This is intended to mock hardware configurations that have a way to perform gravity compensation on the force torque sensor data based on the weight and center of gravity of your end effector.
 The compensation runs in <code class="docutils literal notranslate"><span class="pre">update_read()</span></code>, so the compensated values are what the <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> force torque sensor state interfaces report.
 One example of this is with the <a class="reference external" href="https://www.universal-robots.com/manuals/EN/HTML/SW5_22/Content/prod-usr-man/software/PolyScope/content/BasicProgNodes/commandtab_set_payload_en.htm">Universal Robots Set Payload</a> command.</p>
+<p>Each registered force torque sensor also exposes a <a class="reference external" href="https://github.com/ros2/common_interfaces/blob/rolling/std_srvs/srv/Trigger.srv">Trigger</a> service, named by the <code class="docutils literal notranslate"><span class="pre">zero_service_name</span></code> parameter (<code class="docutils literal notranslate"><span class="pre">&lt;sensor_name&gt;/zero_ft_sensor</span></code> by default, e.g. <code class="docutils literal notranslate"><span class="pre">fts_sensor/zero_ft_sensor</span></code> for the example configuration below).
+Calling it tares that sensor: it records the currently-read (already gravity-compensated) wrench and subtracts it from all future readings.
+The tare offset is applied on the next <code class="docutils literal notranslate"><span class="pre">update_read()</span></code> call after the service responds.</p>
 <section id="ftsgravcompplugin-parameters">
 <h4>FtsGravCompPlugin Parameters<a class="headerlink" href="#ftsgravcompplugin-parameters" title="Link to this heading"></a></h4>
 <p>Note that each force torque sensor lives as a top level parameter underneath the base <cite>mujoco_ros2_control_plugins/FtsGravCompPlugin</cite> plugin.
@@ -748,6 +751,11 @@ This vector should be size 3 representing x, y, and z.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">double</span></code></p></td>
 <td><p>Mass to use for gravity compensation in kg.</p></td>
 </tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">zero_service_name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p><em>(optional)</em> Name of the <code class="docutils literal notranslate"><span class="pre">Trigger</span></code> service used to tare (zero) this sensor.
+Defaults to <code class="docutils literal notranslate"><span class="pre">&lt;sensor_name&gt;/zero_ft_sensor</span></code>.</p></td>
+</tr>
 </tbody>
 </table>
 <p><strong>Example configuration</strong></p>
@@ -768,6 +776,8 @@ This vector should be size 3 representing x, y, and z.</p></td>
 <span class="w">              </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span><span class="w"> </span><span class="c1"># y in m</span>
 <span class="w">              </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span><span class="w"> </span><span class="c1"># z in m</span>
 <span class="w">            </span><span class="nt">mass</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0</span><span class="w"> </span><span class="c1"># mass in kg</span>
+<span class="w">          </span><span class="c1"># name of the trigger service that zeroes the ft sensor</span>
+<span class="w">          </span><span class="nt">zero_service_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/my_sensor/zero_ft_sensor</span>
 </pre></div>
 </div>
 </section>

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>cartesian_trajectory_controller &mdash; ROS2_Control: Rolling Nov 2026 documentation</title>
+  <title>cartesian_trajectory_controller &mdash; ROS2_Control: Rolling Dec 2026 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -19,7 +19,7 @@
     <link rel="canonical" href="https://control.ros.org/rolling//rolling/doc/ros2_controllers/cartesian_trajectory_controller/doc/userdoc.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=f246fdea"></script>
+      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -162,7 +162,10 @@ That makes it suitable for the linear motions used in industrial applications, a
 end-effector pose targets produced by a planner or a policy.</p>
 <p>The controller requires an external kinematics plugin.
 The <a class="reference external" href="https://github.com/ros-controls/kinematics_interface">kinematics_interface</a> repository
-provides the interface and a KDL based implementation, which is used by default.</p>
+provides the interface and a KDL based implementation, which is used by default.
+The plugin does not know the joint names, so it has to take and return joint vectors in chain
+order, from <code class="docutils literal notranslate"><span class="pre">kinematics.base</span></code> to <code class="docutils literal notranslate"><span class="pre">kinematics.tip</span></code>.
+The controller converts between that order and the order of <code class="docutils literal notranslate"><span class="pre">joints</span></code>.</p>
 <section id="how-the-controller-builds-a-trajectory">
 <h2>How the controller builds a trajectory<a class="headerlink" href="#how-the-controller-builds-a-trajectory" title="Link to this heading"></a></h2>
 <p>Each incoming message is converted into a joint trajectory in four steps:</p>
@@ -234,8 +237,8 @@ translation and rotation alike, and a message without timing can then exceed
 <h2>Using the Cartesian Trajectory Controller<a class="headerlink" href="#using-the-cartesian-trajectory-controller" title="Link to this heading"></a></h2>
 <p>The controller expects at least position feedback from the hardware, and a robot description that
 contains the chain between <code class="docutils literal notranslate"><span class="pre">kinematics.base</span></code> and <code class="docutils literal notranslate"><span class="pre">kinematics.tip</span></code>.
-<code class="docutils literal notranslate"><span class="pre">joints</span></code> has to list exactly the movable joints of that chain, in order from base to tip, so joints
-outside it, such as a gripper, need their own controller.
+<code class="docutils literal notranslate"><span class="pre">joints</span></code> has to list exactly the movable joints of that chain, in any order, so joints outside it,
+such as a gripper, need their own controller.
 Configuration fails if <code class="docutils literal notranslate"><span class="pre">joints</span></code> does not match the chain, and the error lists the expected joints.</p>
 <p>Because the controller inherits from the joint trajectory controller, it takes that controller’s
 parameters as well as its own.

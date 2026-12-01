@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hardware Interface Configuration &mdash; ROS2_Control: Jazzy Nov 2026 documentation</title>
+  <title>Hardware Interface Configuration &mdash; ROS2_Control: Jazzy Dec 2026 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -19,7 +19,7 @@
     <link rel="canonical" href="https://control.ros.org/rolling//jazzy/doc/mujoco_ros2_control/mujoco_ros2_control/docs/hardware_interface.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=f246fdea"></script>
+      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -72,7 +72,10 @@
 <li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#support-matrix">Support Matrix</a></li>
 <li class="toctree-l4 current"><a class="reference internal" href="../../doc/index.html#further-documentation">Further Documentation</a><ul class="current">
 <li class="toctree-l5 current"><a class="current reference internal" href="#">Hardware Interface Configuration</a><ul>
-<li class="toctree-l6"><a class="reference internal" href="#plugin">Plugin</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#plugin">Plugin</a><ul>
+<li class="toctree-l7"><a class="reference internal" href="#overriding-parameters-with-ros-parameters">Overriding parameters with ROS parameters</a></li>
+</ul>
+</li>
 <li class="toctree-l6"><a class="reference internal" href="#joints">Joints</a><ul>
 <li class="toctree-l7"><a class="reference internal" href="#plugin-actuators">Plugin Actuators</a></li>
 </ul>
@@ -210,6 +213,76 @@ Specify it in your URDF and point to a valid MJCF on launch:</p>
 ...
 </pre></div>
 </div>
+<section id="overriding-parameters-with-ros-parameters">
+<h3>Overriding parameters with ROS parameters<a class="headerlink" href="#overriding-parameters-with-ros-parameters" title="Link to this heading"></a></h3>
+<p>The following <code class="docutils literal notranslate"><span class="pre">&lt;hardware&gt;&lt;param&gt;</span></code> entries can also be set as a ROS parameter of the same name on the simulator node,
+<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_node</span></code>.
+A ROS parameter takes precedence over the URDF value, so the URDF does not need to change per run.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 15%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default when unset</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mujoco_model</span></code></p></td>
+<td><p>string</p></td>
+<td><p>none (<code class="docutils literal notranslate"><span class="pre">mujoco_model_topic</span></code> is used instead)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mujoco_model_topic</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/mujoco_robot_description</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">headless</span></code></p></td>
+<td><p>bool</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sim_speed_factor</span></code></p></td>
+<td><p>double</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code> (use the rate requested from the App window)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">initial_keyframe</span></code></p></td>
+<td><p>string</p></td>
+<td><p>empty (no keyframe)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">override_start_position_file</span></code></p></td>
+<td><p>string</p></td>
+<td><p>empty (not used)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">odom_free_joint_name</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">floating_base_joint</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">odom_topic</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/simulator/floating_base_state</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Either put it in the parameters file passed to <code class="docutils literal notranslate"><span class="pre">ros2_control_node</span></code>:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">mujoco_ros2_control_node</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ros__parameters</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">headless</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">sim_speed_factor</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span>
+</pre></div>
+</div>
+<p>or pass it on the command line:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>mujoco_ros2_control<span class="w"> </span>ros2_control_node<span class="w"> </span>--ros-args<span class="w"> </span>-p<span class="w"> </span>headless:<span class="o">=</span><span class="nb">true</span><span class="w"> </span>-p<span class="w"> </span>sim_speed_factor:<span class="o">=</span><span class="m">2</span>.0
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Only the parameters in the table above can be overridden. <code class="docutils literal notranslate"><span class="pre">pids_config_file</span></code> is read from the URDF only, because it
+is used to create the node that holds the ROS parameters. Per-joint, per-sensor and per-actuator <code class="docutils literal notranslate"><span class="pre">&lt;param&gt;</span></code> entries
+(for example <code class="docutils literal notranslate"><span class="pre">mujoco_type</span></code> or <code class="docutils literal notranslate"><span class="pre">mujoco_sensor_name</span></code>) are URDF-only.
+ROS parameters are read once while the hardware is initialised, so they cannot be changed at runtime.</p>
+</div>
 <p>Due to compatibility requirements, a slightly modified <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> node is required.
 It is the same executable and accepts the same parameters as the upstream node:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">control_node</span> <span class="o">=</span> <span class="n">Node</span><span class="p">(</span>
@@ -229,6 +302,7 @@ It is the same executable and accepts the same parameters as the upstream node:<
 <p>The custom node can be removed after the next <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> upstream release, which will include
 the required changes.</p>
 </div>
+</section>
 </section>
 <section id="joints">
 <h2>Joints<a class="headerlink" href="#joints" title="Link to this heading"></a></h2>

@@ -101,7 +101,7 @@ General discussions
 
 ======================================================================
 
-Built on 2026-11-30 at 05:40 GMT
+Built on 2026-12-01 at 05:42 GMT
 
 
 
@@ -3283,6 +3283,56 @@ Specify it in your URDF and point to a valid MJCF on launch:
      </hardware>
    ...
 
+
+Overriding parameters with ROS parameters
+-----------------------------------------
+
+The following "<hardware><param>" entries can also be set as a ROS
+parameter of the same name on the simulator node,
+"mujoco_ros2_control_node". A ROS parameter takes precedence over the
+URDF value, so the URDF does not need to change per run.
+
++-------------------------------------+-----------------+----------------------------------------------------+
+| Parameter                           | Type            | Default when unset                                 |
+|=====================================|=================|====================================================|
+| "mujoco_model"                      | string          | none ("mujoco_model_topic" is used instead)        |
++-------------------------------------+-----------------+----------------------------------------------------+
+| "mujoco_model_topic"                | string          | "/mujoco_robot_description"                        |
++-------------------------------------+-----------------+----------------------------------------------------+
+| "headless"                          | bool            | "false"                                            |
++-------------------------------------+-----------------+----------------------------------------------------+
+| "sim_speed_factor"                  | double          | "-1" (use the rate requested from the App window)  |
++-------------------------------------+-----------------+----------------------------------------------------+
+| "initial_keyframe"                  | string          | empty (no keyframe)                                |
++-------------------------------------+-----------------+----------------------------------------------------+
+| "override_start_position_file"      | string          | empty (not used)                                   |
++-------------------------------------+-----------------+----------------------------------------------------+
+| "odom_free_joint_name"              | string          | "floating_base_joint"                              |
++-------------------------------------+-----------------+----------------------------------------------------+
+| "odom_topic"                        | string          | "/simulator/floating_base_state"                   |
++-------------------------------------+-----------------+----------------------------------------------------+
+
+Either put it in the parameters file passed to "ros2_control_node":
+
+   mujoco_ros2_control_node:
+     ros__parameters:
+       headless: true
+       sim_speed_factor: 2.0
+
+or pass it on the command line:
+
+   ros2 run mujoco_ros2_control ros2_control_node --ros-args -p headless:=true -p sim_speed_factor:=2.0
+
+Note:
+
+  Only the parameters in the table above can be overridden.
+  "pids_config_file" is read from the URDF only, because it is used to
+  create the node that holds the ROS parameters. Per-joint, per-sensor
+  and per-actuator "<param>" entries (for example "mujoco_type" or
+  "mujoco_sensor_name") are URDF-only. ROS parameters are read once
+  while the hardware is initialised, so they cannot be changed at
+  runtime.
+
 Due to compatibility requirements, a slightly modified "ros2_control"
 node is required. It is the same executable and accepts the same
 parameters as the upstream node:
@@ -5329,6 +5379,15 @@ compensation runs in "update_read()", so the compensated values are
 what the "ros2_control" force torque sensor state interfaces report.
 One example of this is with the Universal Robots Set Payload command.
 
+Each registered force torque sensor also exposes a Trigger service,
+named by the "zero_service_name" parameter
+("<sensor_name>/zero_ft_sensor" by default, e.g.
+"fts_sensor/zero_ft_sensor" for the example configuration below).
+Calling it tares that sensor: it records the currently-read (already
+gravity-compensated) wrench and subtracts it from all future readings.
+The tare offset is applied on the next "update_read()" call after the
+service responds.
+
 
 FtsGravCompPlugin Parameters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -5357,6 +5416,9 @@ configuration below for more details.
 +-----------------+-----------------+------------------------------------------------------------------------+
 | "CoG.mass"      | "double"        | Mass to use for gravity compensation in kg.                            |
 +-----------------+-----------------+------------------------------------------------------------------------+
+| "zero_service_  | "string"        | *(optional)* Name of the "Trigger" service used to tare (zero) this    |
+| name"           |                 | sensor. Defaults to "<sensor_name>/zero_ft_sensor".                    |
++-----------------+-----------------+------------------------------------------------------------------------+
 
 **Example configuration**
 
@@ -5377,6 +5439,8 @@ configuration below for more details.
                  - 0.0 # y in m
                  - 0.0 # z in m
                mass: 10.0 # mass in kg
+             # name of the trigger service that zeroes the ft sensor
+             zero_service_name: /my_sensor/zero_ft_sensor
 
 
 RangefinderLidarPlugin
@@ -18335,7 +18399,10 @@ produced by a planner or a policy.
 
 The controller requires an external kinematics plugin. The
 kinematics_interface repository provides the interface and a KDL based
-implementation, which is used by default.
+implementation, which is used by default. The plugin does not know the
+joint names, so it has to take and return joint vectors in chain
+order, from "kinematics.base" to "kinematics.tip". The controller
+converts between that order and the order of "joints".
 
 
 How the controller builds a trajectory
@@ -18437,10 +18504,10 @@ Using the Cartesian Trajectory Controller
 The controller expects at least position feedback from the hardware,
 and a robot description that contains the chain between
 "kinematics.base" and "kinematics.tip". "joints" has to list exactly
-the movable joints of that chain, in order from base to tip, so joints
-outside it, such as a gripper, need their own controller.
-Configuration fails if "joints" does not match the chain, and the
-error lists the expected joints.
+the movable joints of that chain, in any order, so joints outside it,
+such as a gripper, need their own controller. Configuration fails if
+"joints" does not match the chain, and the error lists the expected
+joints.
 
 Because the controller inherits from the joint trajectory controller,
 it takes that controller's parameters as well as its own. The
