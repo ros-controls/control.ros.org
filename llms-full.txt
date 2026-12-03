@@ -101,7 +101,7 @@ General discussions
 
 ======================================================================
 
-Built on 2026-12-02 at 05:45 GMT
+Built on 2026-12-03 at 05:46 GMT
 
 
 
@@ -26497,8 +26497,7 @@ This guide walks you through setting up Zenbedded end-to-end.
 Prerequisites
 =============
 
-* ROS 2 Lyrical (see Supported ROS 2 Distributions for Kilted and
-  Jazzy)
+* ROS 2 Lyrical (see Supported ROS 2 Distributions for Jazzy)
 
 * A Zephyr-supported board (ESP32-S3 reference target)
 
@@ -26627,8 +26626,6 @@ image (Zephyr v4.4.2 and the "zenbedded" zenoh-pico fork).
 | **Lyrical**        | "master"     | CI: binary build against | CI: "native_sim" run,    | **Supported**          |
 |                    |              | "main" and "testing"     | ESP32-S3 build           |                        |
 +--------------------+--------------+--------------------------+--------------------------+------------------------+
-| **Kilted**         | "master"     | Source build only        | Source build only        | **Not validated**      |
-+--------------------+--------------+--------------------------+--------------------------+------------------------+
 | **Jazzy**          | "master"     | Source build only        | Source build only        | **Not validated**      |
 +--------------------+--------------+--------------------------+--------------------------+------------------------+
 | Humble and older   | --           | Not built                | Not built                | **Unsupported**        |
@@ -26645,7 +26642,7 @@ Support levels
 **Not validated**
    Builds from the same sources, but no CI lane exists yet and the
    combination has not been validated end-to-end. CI coverage for
-   Kilted and Jazzy is planned for after the first release.
+   Jazzy is planned for after the first release.
 
 **Unsupported**
    Not built or tested. Pull requests that add support are welcome,
@@ -26678,14 +26675,14 @@ Build from source:
    source install/setup.bash
 
 
-Kilted
-======
+Jazzy
+=====
 
 Not validated. The host packages use "ros2_control" interfaces that
-are present in Kilted, so a source build is expected to work; it is
-not covered by CI, and no end-to-end run is part of the test matrix.
-Set "ROS_DISTRO" to the distribution you are building for ("kilted"
-here):
+are present in Jazzy, so a source build is expected to work; it is not
+covered by CI, and no end-to-end run is part of the test matrix. The
+firmware side is unaffected. Set "ROS_DISTRO" to the distribution you
+are building for ("jazzy" here):
 
    source /opt/ros/${ROS_DISTRO}/setup.bash
    mkdir -p ~/zenbedded_ws/src
@@ -26696,18 +26693,9 @@ here):
    colcon build --packages-select zenbedded_hardware_interface zenbedded_transport
    source install/setup.bash
 
-The Docker development image is Lyrical-based. For Kilted, build the
-host packages natively or derive an image from "ros:kilted-ros-base"
+The Docker development image is Lyrical-based. For Jazzy, build the
+host packages natively or derive an image from "ros:jazzy-ros-base"
 with the packages listed in Docker.
-
-
-Jazzy
-=====
-
-Not validated, with the same caveats as Kilted: source build expected,
-no CI lane, no end-to-end validation. The firmware side is unaffected.
-
-Follow the Kilted build steps above with "ROS_DISTRO" set to "jazzy".
 
 
 Firmware on any distro

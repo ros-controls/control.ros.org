@@ -65,7 +65,6 @@
 <li class="toctree-l4 current"><a class="current reference internal" href="#">Supported ROS 2 Distributions</a><ul>
 <li class="toctree-l5"><a class="reference internal" href="#support-levels">Support levels</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#lyrical">Lyrical</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#kilted">Kilted</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#jazzy">Jazzy</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#firmware-on-any-distro">Firmware on any distro</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#adding-a-distribution">Adding a distribution</a></li>
@@ -155,19 +154,13 @@ zenoh-pico fork).</p>
 <td><p>CI: <code class="docutils literal notranslate"><span class="pre">native_sim</span></code> run, ESP32-S3 build</p></td>
 <td><p><strong>Supported</strong></p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Kilted</strong></p></td>
+<tr class="row-odd"><td><p><strong>Jazzy</strong></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">master</span></code></p></td>
 <td><p>Source build only</p></td>
 <td><p>Source build only</p></td>
 <td><p><strong>Not validated</strong></p></td>
 </tr>
-<tr class="row-even"><td><p><strong>Jazzy</strong></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">master</span></code></p></td>
-<td><p>Source build only</p></td>
-<td><p>Source build only</p></td>
-<td><p><strong>Not validated</strong></p></td>
-</tr>
-<tr class="row-odd"><td><p>Humble and older</p></td>
+<tr class="row-even"><td><p>Humble and older</p></td>
 <td><p>–</p></td>
 <td><p>Not built</p></td>
 <td><p>Not built</p></td>
@@ -181,7 +174,7 @@ zenoh-pico fork).</p>
 <dt><strong>Supported</strong></dt><dd><p>Covered by CI and exercised end-to-end. Regressions are treated as bugs.</p>
 </dd>
 <dt><strong>Not validated</strong></dt><dd><p>Builds from the same sources, but no CI lane exists yet and the combination has
-not been validated end-to-end. CI coverage for Kilted and Jazzy is planned for
+not been validated end-to-end. CI coverage for Jazzy is planned for
 after the first release.</p>
 </dd>
 <dt><strong>Unsupported</strong></dt><dd><p>Not built or tested. Pull requests that add support are welcome, but no support
@@ -212,12 +205,12 @@ colcon<span class="w"> </span>build<span class="w"> </span>--packages-select<spa
 </pre></div>
 </div>
 </section>
-<section id="kilted">
-<h2>Kilted<a class="headerlink" href="#kilted" title="Link to this heading"></a></h2>
+<section id="jazzy">
+<h2>Jazzy<a class="headerlink" href="#jazzy" title="Link to this heading"></a></h2>
 <p>Not validated. The host packages use <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> interfaces that are present in
-Kilted, so a source build is expected to work; it is not covered by CI, and no
-end-to-end run is part of the test matrix. Set <code class="docutils literal notranslate"><span class="pre">ROS_DISTRO</span></code> to the distribution
-you are building for (<code class="docutils literal notranslate"><span class="pre">kilted</span></code> here):</p>
+Jazzy, so a source build is expected to work; it is not covered by CI, and no
+end-to-end run is part of the test matrix. The firmware side is unaffected. Set
+<code class="docutils literal notranslate"><span class="pre">ROS_DISTRO</span></code> to the distribution you are building for (<code class="docutils literal notranslate"><span class="pre">jazzy</span></code> here):</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/<span class="si">${</span><span class="nv">ROS_DISTRO</span><span class="si">}</span>/setup.bash
 mkdir<span class="w"> </span>-p<span class="w"> </span>~/zenbedded_ws/src
 <span class="nb">cd</span><span class="w"> </span>~/zenbedded_ws/src
@@ -228,15 +221,9 @@ colcon<span class="w"> </span>build<span class="w"> </span>--packages-select<spa
 <span class="nb">source</span><span class="w"> </span>install/setup.bash
 </pre></div>
 </div>
-<p>The Docker development image is Lyrical-based. For Kilted, build the host packages
-natively or derive an image from <code class="docutils literal notranslate"><span class="pre">ros:kilted-ros-base</span></code> with the packages listed in
+<p>The Docker development image is Lyrical-based. For Jazzy, build the host packages
+natively or derive an image from <code class="docutils literal notranslate"><span class="pre">ros:jazzy-ros-base</span></code> with the packages listed in
 <a class="reference internal" href="../docker/doc/userdoc.html#docker-userdoc"><span class="std std-ref">Docker</span></a>.</p>
-</section>
-<section id="jazzy">
-<h2>Jazzy<a class="headerlink" href="#jazzy" title="Link to this heading"></a></h2>
-<p>Not validated, with the same caveats as Kilted: source build expected, no CI lane,
-no end-to-end validation. The firmware side is unaffected.</p>
-<p>Follow the <a class="reference internal" href="#kilted">Kilted</a> build steps above with <code class="docutils literal notranslate"><span class="pre">ROS_DISTRO</span></code> set to <code class="docutils literal notranslate"><span class="pre">jazzy</span></code>.</p>
 </section>
 <section id="firmware-on-any-distro">
 <h2>Firmware on any distro<a class="headerlink" href="#firmware-on-any-distro" title="Link to this heading"></a></h2>
