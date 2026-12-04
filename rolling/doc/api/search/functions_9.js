@@ -28,5 +28,6 @@ var searchData=
   ['is_5frunning_25',['is_running',['../classrealtime__tools_1_1AsyncFunctionHandler.html#a64cdf96e23ae62a3fdb4586023f00a71',1,'realtime_tools::AsyncFunctionHandler']]],
   ['is_5fstopped_26',['is_stopped',['../classrealtime__tools_1_1AsyncFunctionHandler.html#ada1a48bddba7e13894292201fa943c0d',1,'realtime_tools::AsyncFunctionHandler']]],
   ['is_5ftrigger_5fcycle_5fin_5fprogress_27',['is_trigger_cycle_in_progress',['../classrealtime__tools_1_1AsyncFunctionHandler.html#a2bbf1c3b006b37730a18b1831e41f6af',1,'realtime_tools::AsyncFunctionHandler']]],
-  ['is_5fupdate_5fdue_28',['is_update_due',['../structmujoco__ros2__control_1_1SensorUpdateRate.html#a58816442b6886c4fb84c75dd842cd367',1,'mujoco_ros2_control::SensorUpdateRate']]]
+  ['is_5funique_28',['is_unique',['../namespaceros2__control.html#a2920001f39cee96d5c3d5f56da8cd39e',1,'ros2_control']]],
+  ['is_5fupdate_5fdue_29',['is_update_due',['../structmujoco__ros2__control_1_1SensorUpdateRate.html#a58816442b6886c4fb84c75dd842cd367',1,'mujoco_ros2_control::SensorUpdateRate']]]
 ];

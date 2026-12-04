@@ -160,7 +160,7 @@ std::recursive_mutex &amp;&#160;</td><td class="memItemRight" valign="bottom"><b
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>ROS 2-based container for the mujoco Simulate application. </p>
-<p>This class wraps the MuJoCo simulation and Simulate application, while providing necessary hooks to the ros2_control system interface to enable interaction with the sim using "normal" ROS 2 constructs.</p>
+<p>This class wraps the MuJoCo simulation and Simulate application, while providing necessary hooks to the <a class="el" href="namespaceros2__control.html">ros2_control</a> system interface to enable interaction with the sim using "normal" ROS 2 constructs.</p>
 <p>This class is responsible for mujoco model and data, along with threads for the main physics and rendering loops. It also provides several ROS interfaces for interacting with the underlying simulation - including publishing simulated time to /clock, as well as services for pausing, stepping, and resetting the simulation.</p>
 <p>Importantly, the physics loop is intended to run at whatever speed (relative realtime) is requested by the user. It is important to not interrupt the loop with locking calls that interact with either the physics sim data, <span class="tt">mj_data_</span>, or the model, <span class="tt">mj_model_</span>. Instead, consumers of this class are provided with functions to read all sim data and provide control inputs from their own mjData containers.</p>
 <p>The functions relevant to interacting with the physics sim's mjData are:</p>
