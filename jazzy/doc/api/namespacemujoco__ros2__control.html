@@ -180,7 +180,7 @@ template&lt;typename Fn&gt; </td></tr>
 Variables</h2></td></tr>
 <tr class="memitem:ae042a8aa29312f63032acd3257b493a0" id="r_ae042a8aa29312f63032acd3257b493a0"><td class="memItemLeft" align="right" valign="top"><a id="ae042a8aa29312f63032acd3257b493a0" name="ae042a8aa29312f63032acd3257b493a0"></a>
 constexpr char&#160;</td><td class="memItemRight" valign="bottom"><b>MUJOCO_TYPE_PARAM</b> [] = &quot;mujoco_type&quot;</td></tr>
-<tr class="memdesc:ae042a8aa29312f63032acd3257b493a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">ros2_control <span class="tt">&lt;sensor&gt;</span> parameter key selecting which MuJoCo sensor mapping to build. <br /></td></tr>
+<tr class="memdesc:ae042a8aa29312f63032acd3257b493a0"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="namespaceros2__control.html">ros2_control</a> <span class="tt">&lt;sensor&gt;</span> parameter key selecting which MuJoCo sensor mapping to build. <br /></td></tr>
 <tr class="memitem:aae7c5699b402586216f982756f064956" id="r_aae7c5699b402586216f982756f064956"><td class="memItemLeft" align="right" valign="top"><a id="aae7c5699b402586216f982756f064956" name="aae7c5699b402586216f982756f064956"></a>
 constexpr char&#160;</td><td class="memItemRight" valign="bottom"><b>MUJOCO_SENSOR_NAME_PARAM</b> [] = &quot;mujoco_sensor_name&quot;</td></tr>
 <tr class="memdesc:aae7c5699b402586216f982756f064956"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional <span class="tt">&lt;sensor&gt;</span> parameter key overriding the MJCF sensor name; defaults to the sensor's own name. <br /></td></tr>
@@ -235,7 +235,7 @@ constexpr char&#160;</td><td class="memItemRight" valign="bottom"><b>MUJOCO_TYPE
 <li>POSITION for MuJoCo position actuator</li>
 <li>VELOCITY for MuJoCo velocity and integrated-velocity actuators</li>
 <li>CUSTOM for MuJoCo general actuator or other types</li>
-<li>PLUGIN for actuators driven by a MuJoCo actuator plugin. The plugin owns the control loop, so the declared ros2_control command interface is written directly to ctrl.</li>
+<li>PLUGIN for actuators driven by a MuJoCo actuator plugin. The plugin owns the control loop, so the declared <a class="el" href="namespaceros2__control.html">ros2_control</a> command interface is written directly to ctrl.</li>
 </ul>
 <dl class="section note"><dt>Note</dt><dd>the MuJoCo types are as per the MuJoCo documentation: <a href="https://mujoco.readthedocs.io/en/latest/XMLreference.html#actuator">https://mujoco.readthedocs.io/en/latest/XMLreference.html#actuator</a> </dd></dl>
 
@@ -260,7 +260,7 @@ constexpr char&#160;</td><td class="memItemRight" valign="bottom"><b>MUJOCO_TYPE
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Selects the shape of the noise sampled by <span class="tt"><a class="el" href="#a391a4d6b21fe4ed4a722c6bf0fadeff2" title="Adds zero-mean noise, independently sampled per axis, to a 3D vector in place. No-op if stddev is not...">add_sensor_noise()</a></span>. Chosen per ros2_control sensor via the <span class="tt">noise_distribution</span> parameter ("gaussian" (default) or "uniform"); MJCF's <span class="tt">noise</span> attribute has no equivalent concept, since MuJoCo only ever means "standard deviation of a zero-mean Gaussian" by it. </p>
+<p>Selects the shape of the noise sampled by <span class="tt"><a class="el" href="#a391a4d6b21fe4ed4a722c6bf0fadeff2" title="Adds zero-mean noise, independently sampled per axis, to a 3D vector in place. No-op if stddev is not...">add_sensor_noise()</a></span>. Chosen per <a class="el" href="namespaceros2__control.html">ros2_control</a> sensor via the <span class="tt">noise_distribution</span> parameter ("gaussian" (default) or "uniform"); MJCF's <span class="tt">noise</span> attribute has no equivalent concept, since MuJoCo only ever means "standard deviation of a zero-mean Gaussian" by it. </p>
 
 </div>
 </div>
@@ -501,7 +501,7 @@ constexpr char&#160;</td><td class="memItemRight" valign="bottom"><b>MUJOCO_TYPE
 <p>Reads the sensor's <span class="tt">update_rate</span> parameter (Hz) and returns the matching refresh period in seconds. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">sensor</td><td>The ros2_control sensor whose <span class="tt">update_rate</span> parameter is read. </td></tr>
+    <tr><td class="paramname">sensor</td><td>The <a class="el" href="namespaceros2__control.html">ros2_control</a> sensor whose <span class="tt">update_rate</span> parameter is read. </td></tr>
     <tr><td class="paramname">default_period</td><td>Period (s) returned when <span class="tt">update_rate</span> is absent, or non-numeric/non-positive (which also logs a warning). Typically the MJCF sensor's <span class="tt">interval</span>; 0 means refresh on every read(). </td></tr>
   </table>
   </dd>

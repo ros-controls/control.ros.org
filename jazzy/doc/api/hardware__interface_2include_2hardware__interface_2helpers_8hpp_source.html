@@ -103,11 +103,13 @@ $(function() {
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#include &lt;unordered_map&gt;</span></div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="keyword">namespace </span>ros2_control</div>
+<div class="foldopen" id="foldopen00025" data-start="{" data-end="}">
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="namespaceros2__control.html">   25</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceros2__control.html">ros2_control</a></div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>{</div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Container, <span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>[[nodiscard]] <span class="keyword">auto</span> get_item_iterator(<span class="keyword">const</span> Container &amp; container, <span class="keyword">const</span> T &amp; item)</div>
+<div class="foldopen" id="foldopen00037" data-start="{" data-end="}">
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="namespaceros2__control.html#a1c18accd356d6bf264927fd1c9aea916">   37</a></span>[[nodiscard]] <span class="keyword">auto</span> <a class="code hl_function" href="namespaceros2__control.html#a1c18accd356d6bf264927fd1c9aea916">get_item_iterator</a>(<span class="keyword">const</span> Container &amp; container, <span class="keyword">const</span> T &amp; item)</div>
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>{</div>
 <div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (std::is_same_v&lt;Container, std::vector&lt;T&gt;&gt;)</div>
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>  {</div>
@@ -131,35 +133,43 @@ $(function() {
 <div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>      <span class="stringliteral">&quot;Only std::vector, std::map and std::unordered_map are supported.&quot;</span>);</div>
 <div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>  }</div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>}</div>
+</div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span></div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Container, <span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>[[nodiscard]] <span class="keywordtype">bool</span> has_item(<span class="keyword">const</span> Container &amp; container, <span class="keyword">const</span> T &amp; item)</div>
+<div class="foldopen" id="foldopen00069" data-start="{" data-end="}">
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="namespaceros2__control.html#a4ff7eb2724f2be931b1691521a766e21">   69</a></span>[[nodiscard]] <span class="keywordtype">bool</span> <a class="code hl_function" href="namespaceros2__control.html#a4ff7eb2724f2be931b1691521a766e21">has_item</a>(<span class="keyword">const</span> Container &amp; container, <span class="keyword">const</span> T &amp; item)</div>
 <div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>{</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>  <span class="keywordflow">return</span> get_item_iterator(container, item) != container.cend();</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="namespaceros2__control.html#a1c18accd356d6bf264927fd1c9aea916">get_item_iterator</a>(container, item) != container.cend();</div>
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>}</div>
+</div>
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span></div>
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="keywordtype">void</span> add_item(std::vector&lt;T&gt; &amp; vector, <span class="keyword">const</span> T &amp; item)</div>
+<div class="foldopen" id="foldopen00080" data-start="{" data-end="}">
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="namespaceros2__control.html#a3e9fc120de22827e7da92c27d868de90">   80</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="namespaceros2__control.html#a3e9fc120de22827e7da92c27d868de90">add_item</a>(std::vector&lt;T&gt; &amp; vector, <span class="keyword">const</span> T &amp; item)</div>
 <div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>{</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>  <span class="keywordflow">if</span> (!has_item(vector, item))</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>  <span class="keywordflow">if</span> (!<a class="code hl_function" href="namespaceros2__control.html#a4ff7eb2724f2be931b1691521a766e21">has_item</a>(vector, item))</div>
 <div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>  {</div>
 <div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    vector.push_back(item);</div>
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>  }</div>
 <div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>}</div>
+</div>
 <div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span></div>
 <div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="keywordtype">void</span> add_items(std::vector&lt;T&gt; &amp; vector, <span class="keyword">const</span> std::vector&lt;T&gt; &amp; items)</div>
+<div class="foldopen" id="foldopen00094" data-start="{" data-end="}">
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="namespaceros2__control.html#a288e44b4f4d13a77189cdb140f1db14f">   94</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="namespaceros2__control.html#a288e44b4f4d13a77189cdb140f1db14f">add_items</a>(std::vector&lt;T&gt; &amp; vector, <span class="keyword">const</span> std::vector&lt;T&gt; &amp; items)</div>
 <div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>{</div>
 <div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> &amp; item : items)</div>
 <div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>  {</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    add_item(vector, item);</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <a class="code hl_function" href="namespaceros2__control.html#a3e9fc120de22827e7da92c27d868de90">add_item</a>(vector, item);</div>
 <div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>  }</div>
 <div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>}</div>
+</div>
 <div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span></div>
 <div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Container&gt;</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>[[nodiscard]] <span class="keywordtype">bool</span> remove_item(Container &amp; container, <span class="keyword">typename</span> Container::const_reference item)</div>
+<div class="foldopen" id="foldopen00110" data-start="{" data-end="}">
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno"><a class="line" href="namespaceros2__control.html#a521cd66c5dc28f16f0fc72e7c31c5403">  110</a></span>[[nodiscard]] <span class="keywordtype">bool</span> <a class="code hl_function" href="namespaceros2__control.html#a521cd66c5dc28f16f0fc72e7c31c5403">remove_item</a>(Container &amp; container, <span class="keyword">typename</span> Container::const_reference item)</div>
 <div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>{</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>  <span class="keyword">auto</span> it = get_item_iterator(container, item);</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>  <span class="keyword">auto</span> it = <a class="code hl_function" href="namespaceros2__control.html#a1c18accd356d6bf264927fd1c9aea916">get_item_iterator</a>(container, item);</div>
 <div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>  <span class="keywordflow">if</span> (it != container.end())</div>
 <div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>  {</div>
 <div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    container.erase(it);</div>
@@ -167,47 +177,59 @@ $(function() {
 <div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>  }</div>
 <div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>  <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
 <div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>}</div>
+</div>
 <div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span></div>
 <div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Container&gt;</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>[[nodiscard]] <span class="keywordtype">bool</span> has_any_item(</div>
+<div class="foldopen" id="foldopen00128" data-start="{" data-end="}">
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno"><a class="line" href="namespaceros2__control.html#afbdb55a02a62b1c7953e5c82f88febe2">  128</a></span>[[nodiscard]] <span class="keywordtype">bool</span> <a class="code hl_function" href="namespaceros2__control.html#afbdb55a02a62b1c7953e5c82f88febe2">has_any_item</a>(</div>
 <div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>  <span class="keyword">const</span> Container &amp; container, <span class="keyword">const</span> std::vector&lt;typename Container::key_type&gt; &amp; items)</div>
 <div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>{</div>
 <div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>  <span class="keywordflow">return</span> std::any_of(</div>
 <div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    items.begin(), items.end(),</div>
 <div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    [&amp;container](<span class="keyword">const</span> <span class="keyword">typename</span> Container::key_type &amp; item) { return has_item(container, item); });</div>
 <div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>}</div>
+</div>
 <div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span></div>
 <div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>[[nodiscard]] <span class="keywordtype">bool</span> has_any_item(<span class="keyword">const</span> std::vector&lt;T&gt; &amp; container, <span class="keyword">const</span> std::vector&lt;T&gt; &amp; items)</div>
+<div class="foldopen" id="foldopen00143" data-start="{" data-end="}">
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno"><a class="line" href="namespaceros2__control.html#af312f512b590b0f44ad1a5937c5db64b">  143</a></span>[[nodiscard]] <span class="keywordtype">bool</span> <a class="code hl_function" href="namespaceros2__control.html#afbdb55a02a62b1c7953e5c82f88febe2">has_any_item</a>(<span class="keyword">const</span> std::vector&lt;T&gt; &amp; container, <span class="keyword">const</span> std::vector&lt;T&gt; &amp; items)</div>
 <div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>{</div>
 <div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>  <span class="keywordflow">return</span> std::any_of(</div>
 <div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    items.begin(), items.end(), [&amp;container](<span class="keyword">const</span> T &amp; item) { return has_item(container, item); });</div>
 <div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>}</div>
+</div>
 <div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span></div>
 <div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Container&gt;</div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>[[nodiscard]] <span class="keywordtype">bool</span> has_all_items(</div>
+<div class="foldopen" id="foldopen00156" data-start="{" data-end="}">
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno"><a class="line" href="namespaceros2__control.html#a21d39e0fb76c953fe8ad60a6d745da4e">  156</a></span>[[nodiscard]] <span class="keywordtype">bool</span> <a class="code hl_function" href="namespaceros2__control.html#a21d39e0fb76c953fe8ad60a6d745da4e">has_all_items</a>(</div>
 <div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>  <span class="keyword">const</span> Container &amp; container, <span class="keyword">const</span> std::vector&lt;typename Container::key_type&gt; &amp; items)</div>
 <div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>{</div>
 <div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>  <span class="keywordflow">return</span> std::all_of(</div>
 <div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    items.begin(), items.end(),</div>
 <div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    [&amp;container](<span class="keyword">const</span> <span class="keyword">typename</span> Container::key_type &amp; item) { return has_item(container, item); });</div>
 <div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>}</div>
+</div>
 <div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span></div>
 <div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>[[nodiscard]] <span class="keywordtype">bool</span> has_all_items(<span class="keyword">const</span> std::vector&lt;T&gt; &amp; container, <span class="keyword">const</span> std::vector&lt;T&gt; &amp; items)</div>
+<div class="foldopen" id="foldopen00171" data-start="{" data-end="}">
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno"><a class="line" href="namespaceros2__control.html#a3bfc523e14e7c3193f7a2a8ae6b3b293">  171</a></span>[[nodiscard]] <span class="keywordtype">bool</span> <a class="code hl_function" href="namespaceros2__control.html#a21d39e0fb76c953fe8ad60a6d745da4e">has_all_items</a>(<span class="keyword">const</span> std::vector&lt;T&gt; &amp; container, <span class="keyword">const</span> std::vector&lt;T&gt; &amp; items)</div>
 <div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>{</div>
 <div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>  <span class="keywordflow">return</span> std::all_of(</div>
 <div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    items.begin(), items.end(), [&amp;container](<span class="keyword">const</span> T &amp; item) { return has_item(container, item); });</div>
 <div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>}</div>
+</div>
 <div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span></div>
 <div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Container&gt;</div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>[[nodiscard]] <span class="keywordtype">bool</span> is_unique(Container container)</div>
+<div class="foldopen" id="foldopen00186" data-start="{" data-end="}">
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno"><a class="line" href="namespaceros2__control.html#a2920001f39cee96d5c3d5f56da8cd39e">  186</a></span>[[nodiscard]] <span class="keywordtype">bool</span> <a class="code hl_function" href="namespaceros2__control.html#a2920001f39cee96d5c3d5f56da8cd39e">is_unique</a>(Container container)</div>
 <div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>{</div>
 <div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>  std::sort(container.begin(), container.end());</div>
 <div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>  <span class="keywordflow">return</span> std::adjacent_find(container.cbegin(), container.cend()) == container.cend();</div>
 <div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>}</div>
+</div>
 <div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span></div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span><span class="keyword">inline</span> std::string strip(<span class="keyword">const</span> std::string &amp; str)</div>
+<div class="foldopen" id="foldopen00197" data-start="{" data-end="}">
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno"><a class="line" href="namespaceros2__control.html#ac9601a5255bcac0c59a97062cca1f8ce">  197</a></span><span class="keyword">inline</span> std::string <a class="code hl_function" href="namespaceros2__control.html#ac9601a5255bcac0c59a97062cca1f8ce">strip</a>(<span class="keyword">const</span> std::string &amp; str)</div>
 <div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>{</div>
 <div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>  <span class="keyword">const</span> std::string whitespace = <span class="stringliteral">&quot; \t\n\r\f\v&quot;</span>;</div>
 <div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>  <span class="keywordtype">size_t</span> start = str.find_first_not_of(whitespace);</div>
@@ -218,10 +240,22 @@ $(function() {
 <div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>  <span class="keywordtype">size_t</span> end = str.find_last_not_of(whitespace);</div>
 <div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>  <span class="keywordflow">return</span> str.substr(start, end - start + 1);</div>
 <div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>}</div>
+</div>
 <div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span> </div>
 <div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>}  <span class="comment">// namespace ros2_control</span></div>
+</div>
 <div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span> </div>
 <div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span><span class="preprocessor">#endif  </span><span class="comment">// HARDWARE_INTERFACE__HELPERS_HPP_</span></div>
+<div class="ttc" id="anamespaceros2__control_html"><div class="ttname"><a href="namespaceros2__control.html">ros2_control</a></div><div class="ttdef"><b>Definition</b> helpers.hpp:26</div></div>
+<div class="ttc" id="anamespaceros2__control_html_a1c18accd356d6bf264927fd1c9aea916"><div class="ttname"><a href="namespaceros2__control.html#a1c18accd356d6bf264927fd1c9aea916">ros2_control::get_item_iterator</a></div><div class="ttdeci">auto get_item_iterator(const Container &amp;container, const T &amp;item)</div><div class="ttdoc">Get the iterator to the item in the container.</div><div class="ttdef"><b>Definition</b> helpers.hpp:37</div></div>
+<div class="ttc" id="anamespaceros2__control_html_a21d39e0fb76c953fe8ad60a6d745da4e"><div class="ttname"><a href="namespaceros2__control.html#a21d39e0fb76c953fe8ad60a6d745da4e">ros2_control::has_all_items</a></div><div class="ttdeci">bool has_all_items(const Container &amp;container, const std::vector&lt; typename Container::key_type &gt; &amp;items)</div><div class="ttdoc">Check if the container has all of the items.</div><div class="ttdef"><b>Definition</b> helpers.hpp:156</div></div>
+<div class="ttc" id="anamespaceros2__control_html_a288e44b4f4d13a77189cdb140f1db14f"><div class="ttname"><a href="namespaceros2__control.html#a288e44b4f4d13a77189cdb140f1db14f">ros2_control::add_items</a></div><div class="ttdeci">void add_items(std::vector&lt; T &gt; &amp;vector, const std::vector&lt; T &gt; &amp;items)</div><div class="ttdoc">Add the items from one container to the other, if they are not already in it.</div><div class="ttdef"><b>Definition</b> helpers.hpp:94</div></div>
+<div class="ttc" id="anamespaceros2__control_html_a2920001f39cee96d5c3d5f56da8cd39e"><div class="ttname"><a href="namespaceros2__control.html#a2920001f39cee96d5c3d5f56da8cd39e">ros2_control::is_unique</a></div><div class="ttdeci">bool is_unique(Container container)</div><div class="ttdoc">Check if the container has all unique items.</div><div class="ttdef"><b>Definition</b> helpers.hpp:186</div></div>
+<div class="ttc" id="anamespaceros2__control_html_a3e9fc120de22827e7da92c27d868de90"><div class="ttname"><a href="namespaceros2__control.html#a3e9fc120de22827e7da92c27d868de90">ros2_control::add_item</a></div><div class="ttdeci">void add_item(std::vector&lt; T &gt; &amp;vector, const T &amp;item)</div><div class="ttdoc">Add the item to the container if it is not already in it.</div><div class="ttdef"><b>Definition</b> helpers.hpp:80</div></div>
+<div class="ttc" id="anamespaceros2__control_html_a4ff7eb2724f2be931b1691521a766e21"><div class="ttname"><a href="namespaceros2__control.html#a4ff7eb2724f2be931b1691521a766e21">ros2_control::has_item</a></div><div class="ttdeci">bool has_item(const Container &amp;container, const T &amp;item)</div><div class="ttdoc">Check if the item is in the container.</div><div class="ttdef"><b>Definition</b> helpers.hpp:69</div></div>
+<div class="ttc" id="anamespaceros2__control_html_a521cd66c5dc28f16f0fc72e7c31c5403"><div class="ttname"><a href="namespaceros2__control.html#a521cd66c5dc28f16f0fc72e7c31c5403">ros2_control::remove_item</a></div><div class="ttdeci">bool remove_item(Container &amp;container, typename Container::const_reference item)</div><div class="ttdoc">Remove the item from the container if it is in it.</div><div class="ttdef"><b>Definition</b> helpers.hpp:110</div></div>
+<div class="ttc" id="anamespaceros2__control_html_ac9601a5255bcac0c59a97062cca1f8ce"><div class="ttname"><a href="namespaceros2__control.html#ac9601a5255bcac0c59a97062cca1f8ce">ros2_control::strip</a></div><div class="ttdeci">std::string strip(const std::string &amp;str)</div><div class="ttdoc">Remove trailing and leading whitespaces from a string.</div><div class="ttdef"><b>Definition</b> helpers.hpp:197</div></div>
+<div class="ttc" id="anamespaceros2__control_html_afbdb55a02a62b1c7953e5c82f88febe2"><div class="ttname"><a href="namespaceros2__control.html#afbdb55a02a62b1c7953e5c82f88febe2">ros2_control::has_any_item</a></div><div class="ttdeci">bool has_any_item(const Container &amp;container, const std::vector&lt; typename Container::key_type &gt; &amp;items)</div><div class="ttdoc">Check if the container has any of the items.</div><div class="ttdef"><b>Definition</b> helpers.hpp:128</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

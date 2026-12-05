@@ -60,8 +60,9 @@ var searchData=
   ['stop_5fasync_5fhandler_57',['stop_async_handler',['../classhardware__interface_1_1HardwareComponentInterface.html#af53ba2a5adbd6b970c3864d68f9475b3',1,'hardware_interface::HardwareComponentInterface']]],
   ['stop_5fthread_58',['stop_thread',['../classrealtime__tools_1_1AsyncFunctionHandler.html#ac450b4737a3a04464a8d5e3588eb154d',1,'realtime_tools::AsyncFunctionHandler::stop_thread()'],['../classZenbeddedClientBase.html#a5ec036bde0603b2825c1c71555170ed1',1,'ZenbeddedClientBase::stop_thread()']]],
   ['stoui_5fgeneric_59',['stoui_generic',['../namespacehardware__interface.html#a1eb68224b89161018e15878694e7bac3',1,'hardware_interface']]],
-  ['switch_5fchained_5fmode_60',['switch_chained_mode',['../classcontroller__manager_1_1ControllerManager.html#a9990bd8fae1a09ca83420dcd84c5cf36',1,'controller_manager::ControllerManager']]],
-  ['switch_5fcontroller_61',['switch_controller',['../classcontroller__manager_1_1ControllerManager.html#a47ba7e385d13ad28a0ba067af28256b4',1,'controller_manager::ControllerManager']]],
-  ['switch_5fcontroller_5fcb_62',['switch_controller_cb',['../classcontroller__manager_1_1ControllerManager.html#a9724e811e57f819394ebfa3a7e805c74',1,'controller_manager::ControllerManager']]],
-  ['system_5fcomponents_5fsize_63',['system_components_size',['../classhardware__interface_1_1ResourceManager.html#a5b97b997de12432dcbfbabcedca2a52e',1,'hardware_interface::ResourceManager']]]
+  ['strip_60',['strip',['../namespaceros2__control.html#ac9601a5255bcac0c59a97062cca1f8ce',1,'ros2_control']]],
+  ['switch_5fchained_5fmode_61',['switch_chained_mode',['../classcontroller__manager_1_1ControllerManager.html#a9990bd8fae1a09ca83420dcd84c5cf36',1,'controller_manager::ControllerManager']]],
+  ['switch_5fcontroller_62',['switch_controller',['../classcontroller__manager_1_1ControllerManager.html#a47ba7e385d13ad28a0ba067af28256b4',1,'controller_manager::ControllerManager']]],
+  ['switch_5fcontroller_5fcb_63',['switch_controller_cb',['../classcontroller__manager_1_1ControllerManager.html#a9724e811e57f819394ebfa3a7e805c74',1,'controller_manager::ControllerManager']]],
+  ['system_5fcomponents_5fsize_64',['system_components_size',['../classhardware__interface_1_1ResourceManager.html#a5b97b997de12432dcbfbabcedca2a52e',1,'hardware_interface::ResourceManager']]]
 ];
