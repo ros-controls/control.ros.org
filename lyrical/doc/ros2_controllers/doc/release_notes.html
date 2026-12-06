@@ -158,6 +158,7 @@
 <li><p>Now any tilde (“~”) character in <code class="docutils literal notranslate"><span class="pre">tf_frame_prefix</span></code> is substituted with node namespace. (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/pull/1997">#1997</a>).</p></li>
 <li><p>Set odometry service added to be used at runtime. (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/pull/2096">#2096</a>).</p></li>
 <li><p>Removed deprecated parameter <code class="docutils literal notranslate"><span class="pre">publish_rate</span></code> and associated rate-limiting logic. (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/pull/2259">#2259</a>).</p></li>
+<li><p>On deactivation, setting the wheel commands to <code class="docutils literal notranslate"><span class="pre">0.0</span></code> is retried until the command interfaces are free. (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/pull/2468">#2468</a>).</p></li>
 </ul>
 </section>
 <section id="mecanum-drive-controller">
@@ -166,6 +167,7 @@
 <li><p>Parameter <code class="docutils literal notranslate"><span class="pre">tf_frame_prefix_enable</span></code> got deprecated and will be removed in a future release (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/pull/2063">#2063</a>).</p></li>
 <li><p>Now any tilde (“~”) character in <code class="docutils literal notranslate"><span class="pre">tf_frame_prefix</span></code> is substituted with node namespace. (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/pull/2063">#2063</a>).</p></li>
 <li><p>Set odometry service added to be used at runtime. (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/pull/2110">#2110</a>).</p></li>
+<li><p>On deactivation, setting the wheel commands to <code class="docutils literal notranslate"><span class="pre">0.0</span></code> is retried until the command interfaces are free. A failed write to one wheel no longer skips the remaining wheels. (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/pull/2468">#2468</a>).</p></li>
 </ul>
 </section>
 <section id="joint-state-broadcaster">
@@ -183,6 +185,7 @@
 <li><p>Parameter <code class="docutils literal notranslate"><span class="pre">tf_frame_prefix_enable</span></code> got deprecated and will be removed in a future release (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/pull/2073">#2073</a>).</p></li>
 <li><p>Now any tilde (“~”) character in <code class="docutils literal notranslate"><span class="pre">tf_frame_prefix</span></code> is substituted with node namespace. (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/pull/2073">#2073</a>).</p></li>
 <li><p>Set odometry service added to be used at runtime. (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/pull/2148">#2148</a>).</p></li>
+<li><p>A failed write to one wheel command interface is logged correctly now. (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/pull/2468">#2468</a>).</p></li>
 </ul>
 </section>
 <section id="joint-trajectory-controller">
@@ -212,6 +215,8 @@ up to the first waypoint will use the same interpolation as the rest of the traj
 <ul class="simple">
 <li><p>Parameter <code class="docutils literal notranslate"><span class="pre">tf_frame_prefix</span></code> added with the similar functionality to other controllers. (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/pull/2080">#2080</a>).</p></li>
 <li><p>Set odometry service added to be used at runtime. (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/pull/2244">#2244</a>).</p></li>
+<li><p>On deactivation, traction commands are set to <code class="docutils literal notranslate"><span class="pre">0.0</span></code> instead of <code class="docutils literal notranslate"><span class="pre">NaN</span></code>, and steering commands keep their last value instead of being set to <code class="docutils literal notranslate"><span class="pre">NaN</span></code>. (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/pull/2468">#2468</a>).</p></li>
+<li><p>Without a valid reference, <code class="docutils literal notranslate"><span class="pre">update()</span></code> no longer blocks until the traction command interfaces are free, but retries in the next cycle. A failed write to one joint no longer skips the remaining joints. (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/pull/2468">#2468</a>).</p></li>
 <li><p>Kinematics for single-drive tricycle added. (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/pull/1695">#1695</a>).</p></li>
 </ul>
 </section>
@@ -223,6 +228,7 @@ up to the first waypoint will use the same interpolation as the rest of the traj
 <h2>tricycle_controller<a class="headerlink" href="#tricycle-controller" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p>Deprecated in favor of the new tricycle_steering_controller. (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/pull/1695">#1695</a>).</p></li>
+<li><p>On deactivation, the steering command keeps its last value instead of being set to <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/pull/2468">#2468</a>).</p></li>
 </ul>
 </section>
 <section id="tricycle-steering-controller">

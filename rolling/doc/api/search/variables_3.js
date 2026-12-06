@@ -9,5 +9,6 @@ var searchData=
   ['executor_5f_6',['executor_',['../classgz__ros2__control_1_1GazeboSimROS2ControlPluginPrivate.html#a82f8fbfbf71ff43b6fd61277687ad808',1,'gz_ros2_control::GazeboSimROS2ControlPluginPrivate']]],
   ['existing_5faxes_5f_7',['existing_axes_',['../classsemantic__components_1_1ForceTorqueSensor.html#a0f8837c929b2b20222d7ea0bb6236e88',1,'semantic_components::ForceTorqueSensor']]],
   ['exported_5freference_5finterface_5fnames_5f_8',['exported_reference_interface_names_',['../classcontroller__interface_1_1ChainableControllerInterface.html#a43d6606d6c21c3310fc01e00094dd277',1,'controller_interface::ChainableControllerInterface']]],
-  ['exported_5fstate_5finterface_5fnames_5f_9',['exported_state_interface_names_',['../classcontroller__interface_1_1ChainableControllerInterface.html#abc2080ebf0d53fbd6e64c4c89333545f',1,'controller_interface::ChainableControllerInterface']]]
+  ['exported_5fstate_5finterface_5fnames_5f_9',['exported_state_interface_names_',['../classcontroller__interface_1_1ChainableControllerInterface.html#abc2080ebf0d53fbd6e64c4c89333545f',1,'controller_interface::ChainableControllerInterface']]],
+  ['exported_5fwrench_5faxes_5f_10',['exported_wrench_axes_',['../classforce__torque__sensor__broadcaster_1_1ForceTorqueSensorBroadcaster.html#a2a90769f62b0577d1ccdc08f34ffa10d',1,'force_torque_sensor_broadcaster::ForceTorqueSensorBroadcaster']]]
 ];

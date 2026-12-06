@@ -101,7 +101,7 @@ General discussions
 
 ======================================================================
 
-Built on 2026-12-05 at 05:37 GMT
+Built on 2026-12-06 at 05:37 GMT
 
 
 
@@ -10032,6 +10032,14 @@ ros2controlcli
 * Added CLI support for invoking controller cleanup. (#2414)
 
 * Add option "--all-inactive" to "unload_controller" verb. (#3466)
+
+
+rqt_controller_manager
+======================
+
+* Service calls no longer block the GUI. A controller manager that
+  stops responding is deselected automatically, and failed context-
+  menu actions are logged instead of freezing the GUI. (#3732)
 
 
 transmission_interface
@@ -20150,6 +20158,9 @@ diff_drive_controller
 * Removed deprecated parameter "publish_rate" and associated rate-
   limiting logic. (#2259).
 
+* On deactivation, setting the wheel commands to "0.0" is retried
+  until the command interfaces are free. (#2468).
+
 
 mecanum_drive_controller
 ========================
@@ -20161,6 +20172,10 @@ mecanum_drive_controller
   with node namespace. (#2063).
 
 * Set odometry service added to be used at runtime. (#2110).
+
+* On deactivation, setting the wheel commands to "0.0" is retried
+  until the command interfaces are free. A failed write to one wheel
+  no longer skips the remaining wheels. (#2468).
 
 
 joint_state_broadcaster
@@ -20189,6 +20204,9 @@ omni_wheel_drive_controller
   with node namespace. (#2073).
 
 * Set odometry service added to be used at runtime. (#2148).
+
+* A failed write to one wheel command interface is logged correctly
+  now. (#2468).
 
 
 joint_trajectory_controller
@@ -20273,6 +20291,15 @@ steering_controllers_library
 
 * Set odometry service added to be used at runtime. (#2244).
 
+* On deactivation, traction commands are set to "0.0" instead of
+  "NaN", and steering commands keep their last value instead of being
+  set to "NaN". (#2468).
+
+* Without a valid reference, "update()" no longer blocks until the
+  traction command interfaces are free, but retries in the next cycle.
+  A failed write to one joint no longer skips the remaining joints.
+  (#2468).
+
 * Kinematics for single-drive tricycle added. (#1695).
 
 
@@ -20289,6 +20316,9 @@ tricycle_controller
 
 * Deprecated in favor of the new tricycle_steering_controller.
   (#1695).
+
+* On deactivation, the steering command keeps its last value instead
+  of being set to "0.0". (#2468).
 
 
 tricycle_steering_controller
@@ -20561,6 +20591,11 @@ arbitrary number of filters.
 
 The controller is a wrapper around "ForceTorqueSensor" semantic
 component (see "controller_interface" package).
+
+The broadcaster is chainable: it exports a state interface for each
+configured force/torque axis, which is updated every cycle with the
+same values as the unfiltered "wrench" topic (i.e., after applying
+"offset" and "multiplier", but before the filter chain).
 
 
 Parameters
@@ -21117,6 +21152,12 @@ Broadcaster of messages from IMU sensor. The published message type is
 
 The controller is a wrapper around "IMUSensor" semantic component (see
 "controller_interface" package).
+
+The broadcaster is chainable: it exports the orientation, angular
+velocity and linear acceleration as state interfaces
+("<controller_name>/<sensor_name>/orientation.x" etc.), which are
+updated every cycle with the same transformed values as the published
+message.
 
 
 Parameters
@@ -24758,6 +24799,9 @@ relevant features are:
 The command for the wheels are calculated using "odometry" library
 where based on concrete kinematics traction and steering commands are
 calculated.
+
+On deactivation, the traction commands are set to "0.0" and the
+steering commands keep their last value.
 
 
 Currently implemented kinematics
