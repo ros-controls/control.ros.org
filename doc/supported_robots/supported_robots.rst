@@ -65,3 +65,4 @@ Unofficial (from the community)
 - `KUKA industrial robots (KUKA Robot Sensor Interface (RSI)) <https://github.com/dignakov/ros2_control_kuka_driver>`_
 - `KUKA LBRs (IIWA 7/14 and Med 7/14 via KUKA Fast Robot Interface (FRI)) <https://github.com/lbr-stack/lbr_fri_ros2_stack>`_
 - `Mitsubishi RV1A <https://github.com/ICube-Robotics/mrv1a_ros2>`_
+- `Staubli <https://github.com/ICube-Robotics/staubli_driver_ros2>`_
