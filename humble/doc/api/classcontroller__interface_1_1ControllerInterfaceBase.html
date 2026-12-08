@@ -199,6 +199,8 @@ CONTROLLER_INTERFACE_PUBLIC std::shared_ptr&lt; rclcpp_lifecycle::LifecycleNode 
 CONTROLLER_INTERFACE_PUBLIC std::shared_ptr&lt; rclcpp_lifecycle::LifecycleNode &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>get_node</b> () const</td></tr>
 <tr class="memitem:a97b056befd1a5a80c0e8531c7789c438" id="r_a97b056befd1a5a80c0e8531c7789c438"><td class="memItemLeft" align="right" valign="top"><a id="a97b056befd1a5a80c0e8531c7789c438" name="a97b056befd1a5a80c0e8531c7789c438"></a>
 CONTROLLER_INTERFACE_PUBLIC const rclcpp_lifecycle::State &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>get_state</b> () const</td></tr>
+<tr class="memitem:a67b21b29b0678f3cbec32cb563d67099" id="r_a67b21b29b0678f3cbec32cb563d67099"><td class="memItemLeft" align="right" valign="top">CONTROLLER_INTERFACE_PUBLIC uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a67b21b29b0678f3cbec32cb563d67099">get_lifecycle_id</a> () const</td></tr>
+<tr class="memdesc:a67b21b29b0678f3cbec32cb563d67099"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the id of the current lifecycle state of the controller.  <br /></td></tr>
 <tr class="memitem:a312f99066d6c15f47b195cda4624ba78" id="r_a312f99066d6c15f47b195cda4624ba78"><td class="memItemLeft" align="right" valign="top"><a id="a312f99066d6c15f47b195cda4624ba78" name="a312f99066d6c15f47b195cda4624ba78"></a>
 CONTROLLER_INTERFACE_PUBLIC unsigned int&#160;</td><td class="memItemRight" valign="bottom"><b>get_update_rate</b> () const</td></tr>
 <tr class="memitem:a04df56d589677c015eb11930d66bbfe4" id="r_a04df56d589677c015eb11930d66bbfe4"><td class="memTemplParams" colspan="2">template&lt;typename ParameterT&gt; </td></tr>
@@ -312,6 +314,33 @@ template&lt;typename ParameterT&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>list of command interfaces for preceding controllers. </dd></dl>
 
 <p>Implemented in <a class="el" href="classcontroller__interface_1_1ChainableControllerInterface.html#aa82394dd8f431cc065b2d1081483499a">controller_interface::ChainableControllerInterface</a>, and <a class="el" href="classcontroller__interface_1_1ControllerInterface.html#aa318f32026cf1dd22733a0ac48c623c0">controller_interface::ControllerInterface</a>.</p>
+
+</div>
+</div>
+<a id="a67b21b29b0678f3cbec32cb563d67099" name="a67b21b29b0678f3cbec32cb563d67099"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67b21b29b0678f3cbec32cb563d67099">&#9670;&#160;</a></span>get_lifecycle_id()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t controller_interface::ControllerInterfaceBase::get_lifecycle_id </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the id of the current lifecycle state of the controller. </p>
+<p>Unlike get_state(), this does not access the lifecycle node, so it is safe to call from the real-time loop while another thread triggers a lifecycle transition of the controller. The id is cached by the lifecycle transition callbacks registered in init().</p>
+<dl class="section return"><dt>Returns</dt><dd>lifecycle_msgs::msg::State id of the current state, e.g., PRIMARY_STATE_ACTIVE. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>if the controller was not initialized yet. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

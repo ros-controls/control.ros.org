@@ -68,6 +68,7 @@
 <li class="toctree-l3 current"><a class="current reference internal" href="#">ros2_control</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#controller-interface">controller_interface</a><ul>
 <li class="toctree-l5"><a class="reference internal" href="#chainablecontrollerinterface">ChainableControllerInterface</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#controllerinterfacebase">ControllerInterfaceBase</a></li>
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="#controller-manager">controller_manager</a></li>
@@ -255,6 +256,14 @@
 <li><p>Search the package for <code class="docutils literal notranslate"><span class="pre">reference_interfaces_</span></code>, <code class="docutils literal notranslate"><span class="pre">state_interfaces_values_</span></code>, <code class="docutils literal notranslate"><span class="pre">on_export_state_interfaces()</span></code> and <code class="docutils literal notranslate"><span class="pre">on_export_reference_interfaces()</span></code> in the controller sources; no matches should remain. Hardware components in the same package still use <code class="docutils literal notranslate"><span class="pre">on_export_state_interfaces()</span></code>, so ignore matches there.</p></li>
 </ol>
 </li>
+</ul>
+</section>
+<section id="controllerinterfacebase">
+<h3>ControllerInterfaceBase<a class="headerlink" href="#controllerinterfacebase" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">auto_declare()</span></code> is deprecated (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3782">#3782</a>). Declare the controller’s parameters with <a class="reference external" href="https://github.com/ros-tooling/generate_parameter_library">generate_parameter_library</a>, or call <code class="docutils literal notranslate"><span class="pre">get_node()-&gt;declare_parameter()</span></code> directly. Unlike <code class="docutils literal notranslate"><span class="pre">auto_declare()</span></code>, <code class="docutils literal notranslate"><span class="pre">declare_parameter()</span></code> throws if the parameter is already declared.</p></li>
+<li><p>The deprecated <code class="docutils literal notranslate"><span class="pre">thread_priority</span></code> controller parameter is removed (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3782">#3782</a>). Set <code class="docutils literal notranslate"><span class="pre">async_parameters.thread_priority</span></code> instead.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">type</span></code> is now declared as a read-only <code class="docutils literal notranslate"><span class="pre">string</span></code> parameter on every controller node (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3782">#3782</a>). Controllers must not declare their own parameter named <code class="docutils literal notranslate"><span class="pre">type</span></code>: <code class="docutils literal notranslate"><span class="pre">declare_parameter(&quot;type&quot;,</span> <span class="pre">...)</span></code> throws, and a <code class="docutils literal notranslate"><span class="pre">type</span></code> parameter of another type in the controller’s generate_parameter_library definition fails to read.</p></li>
 </ul>
 </section>
 </section>

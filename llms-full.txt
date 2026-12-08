@@ -101,7 +101,7 @@ General discussions
 
 ======================================================================
 
-Built on 2026-12-06 at 05:37 GMT
+Built on 2026-12-08 at 20:46 GMT
 
 
 
@@ -5739,6 +5739,31 @@ A Box that ensures thread-safe access to the boxed contents. Access is
 best effort. If it can not lock it will return.
 
 
+RealtimeTripleBuffer
+~~~~~~~~~~~~~~~~~~~~
+
+A lock-free single-producer single-consumer channel that always holds
+the latest value. Three slots are preallocated and the writer and
+reader only swap slot indices with one atomic exchange, so neither
+side ever blocks, fails or allocates. It is wait-free on targets where
+that exchange is a single instruction (e.g. x86-64, ARMv8.1+ with LSE
+atomics). Intermediate values are dropped.
+
+   #include <realtime_tools/realtime_triple_buffer.hpp>
+
+   // Preallocate every slot, e.g. with one entry per joint
+   realtime_tools::RealtimeTripleBuffer<std::vector<double>> positions{std::vector<double>(n_joints)};
+
+   // Driver thread (single writer): fill the slot in place, then publish it
+   auto & slot = positions.write_buffer();
+   std::copy(raw.begin(), raw.end(), slot.begin());
+   positions.publish();
+
+   // Realtime thread (single reader): always get the latest published value
+   if (positions.has_new_data()) { /* optional: react to fresh data */ }
+   const auto & latest = positions.read();
+
+
 LockFreeQueue
 ~~~~~~~~~~~~~
 
@@ -5807,13 +5832,20 @@ There exist the following typical use-cases for ros2_controllers:
   thread to the realtime-thread (one-way).
 
      * If you care only about the latest received message, use the
-       "realtime_tools::RealtimeThreadSafeBox".
+       "realtime_tools::RealtimeThreadSafeBox", or the
+       "realtime_tools::RealtimeTripleBuffer" if the realtime thread
+       must never miss an update because of lock contention.
 
      * If you care about the intermediate messages, i.e., receiving
        more than one message before the realtime-thread can process
        it: Use the "realtime_tools::LockFreeQueue" and set a suitable
        queue size for your application, i.e., consider the maximum
        expected topic rate vs controller update rate.
+
+* Passing the latest sample from a hardware driver thread to the
+  realtime thread (one-way, e.g. in "read()"): Use the
+  "realtime_tools::RealtimeTripleBuffer". Neither the driver nor the
+  control loop ever blocks.
 
 * Send data from the realtime thread to the non-realtime thread for
   publishing data (one-way): Use the
@@ -5897,6 +5929,16 @@ LockFreeQueue
 
 * Added "LockFreePooledSPSCQueue" for large or move-only types, backed
   by a preallocated pool (#606, #615).
+
+
+RealtimeTripleBuffer
+====================
+
+* Added "RealtimeTripleBuffer", a lock-free (wait-free where the
+  atomic exchange is a single instruction) single-producer single-
+  consumer channel that always holds the latest value, e.g. to pass
+  the latest sensor sample from a driver thread to the control loop
+  (#616).
 
 
 
@@ -7480,15 +7522,42 @@ Note:
 Parameters
 ==========
 
-The following parameters can be set in the controller's configuration
-to run it asynchronously:
+The following parameters are declared by "controller_interface" for
+every controller and can be set in the controller's configuration,
+e.g., to run it asynchronously:
 
-* "is_async": (optional) If set to "true", the controller will run its
-  "update()" method asynchronously. Default is "false".
+update_rate (int)
+   The rate in Hz at which the controller's "update()" is triggered.
+   If not set, it is initialized to the update rate of the controller
+   manager. "0" keeps the current effective rate, which is the
+   controller manager's rate unless a previous configure transition
+   changed it. A rate higher than the controller manager's rate is
+   capped to it, and a rate that does not divide the controller
+   manager's rate is rounded to the closest achievable one. Negative
+   values make the configure transition fail. Read during the
+   configure transition.
 
-* "update_rate": (optional) The rate in Hz at which the controller's
-  "update()" is triggered. If not set or set to "0", the controller
-  runs at the same rate as the controller manager.
+   Default:  0
+
+is_async (bool)
+   If set to "true", the controller runs its "update()" method
+   asynchronously in its own thread, configured via the
+   "async_parameters" namespace. Read during the configure transition.
+
+   Default:  false
+
+type (string)
+   The controller plugin type, e.g.,
+   "joint_state_broadcaster/JointStateBroadcaster". The spawner reads
+   it from the controller's section of the parameter file and sets it
+   on the controller manager as "<controller_name>.type". It is empty
+   unless set in the controller's own section of the parameter file.
+   The controller itself does not use it; it is declared so the
+   parameter file can be documented and validated.
+
+   Read only: True
+
+   Default:  ""
 
 Additional thread parameters can be set under the "async_parameters"
 namespace:
@@ -7562,7 +7631,8 @@ configured to run asynchronously, the controller interface creates an
 async handler during the controller's configuration phase and binds it
 to the controller's "update()" method. The async handler thread is
 created with either the same thread priority as the controller manager
-or the priority specified by the "thread_priority" parameter.
+or the priority specified by the "async_parameters.thread_priority"
+parameter.
 
 When triggered by the controller manager, the async handler checks
 whether the previous trigger has completed and then calls the
@@ -8203,6 +8273,49 @@ overruns.print_warnings (bool)
        overruns:
          print_warnings: ''
        update_rate: 100.0
+
+
+Controller Parameters
+---------------------
+
+The following parameters are declared by "controller_interface" on the
+node of every controller, independent of whether it runs synchronously
+or asynchronously. "update_rate" and "is_async" are read during the
+configure transition; "type" is declared read-only for documentation
+and validation of the parameter file only.
+
+update_rate (int)
+   The rate in Hz at which the controller's "update()" is triggered.
+   If not set, it is initialized to the update rate of the controller
+   manager. "0" keeps the current effective rate, which is the
+   controller manager's rate unless a previous configure transition
+   changed it. A rate higher than the controller manager's rate is
+   capped to it, and a rate that does not divide the controller
+   manager's rate is rounded to the closest achievable one. Negative
+   values make the configure transition fail. Read during the
+   configure transition.
+
+   Default:  0
+
+is_async (bool)
+   If set to "true", the controller runs its "update()" method
+   asynchronously in its own thread, configured via the
+   "async_parameters" namespace. Read during the configure transition.
+
+   Default:  false
+
+type (string)
+   The controller plugin type, e.g.,
+   "joint_state_broadcaster/JointStateBroadcaster". The spawner reads
+   it from the controller's section of the parameter file and sets it
+   on the controller manager as "<controller_name>.type". It is empty
+   unless set in the controller's own section of the parameter file.
+   The controller itself does not use it; it is declared so the
+   parameter file can be documented and validated.
+
+   Read only: True
+
+   Default:  ""
 
 
 Determinism
@@ -9622,6 +9735,24 @@ ChainableControllerInterface
      there.
 
 
+ControllerInterfaceBase
+-----------------------
+
+* "auto_declare()" is deprecated (#3782). Declare the controller's
+  parameters with generate_parameter_library, or call
+  "get_node()->declare_parameter()" directly. Unlike "auto_declare()",
+  "declare_parameter()" throws if the parameter is already declared.
+
+* The deprecated "thread_priority" controller parameter is removed
+  (#3782). Set "async_parameters.thread_priority" instead.
+
+* "type" is now declared as a read-only "string" parameter on every
+  controller node (#3782). Controllers must not declare their own
+  parameter named "type": "declare_parameter("type", ...)" throws, and
+  a "type" parameter of another type in the controller's
+  generate_parameter_library definition fails to read.
+
+
 controller_manager
 ==================
 
@@ -9886,6 +10017,12 @@ controller_interface
 * Added new methods "on_export_state_interfaces_list" and
   "on_export_reference_interfaces_list" are added exporting the
   interface pointers for chainable controller. (#2988)
+
+* The controller parameters "update_rate", "is_async" and "type" are
+  now declared via "generate_parameter_library", so they come with a
+  description and are documented in the controller_manager user doc.
+  The deprecated "thread_priority" controller parameter is removed.
+  (#3782)
 
 
 controller_manager

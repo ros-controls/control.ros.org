@@ -51,7 +51,7 @@ var searchData=
   ['print_5fwarnings_48',['print_warnings',['../structhardware__interface_1_1HardwareAsyncParams.html#a5a92fb0232f404383319f60a5ff1a1a0',1,'hardware_interface::HardwareAsyncParams']]],
   ['process_5fwrench_5fmeasurements_49',['process_wrench_measurements',['../classadmittance__controller_1_1AdmittanceRule.html#aca1d0adc1b75e8157ae5188bb351544b',1,'admittance_controller::AdmittanceRule']]],
   ['produce_50',['produce',['../classrealtime__tools_1_1LockFreePooledSPSCQueue.html#af4ee48fa1bf89e86056b0ecac32b11d2',1,'realtime_tools::LockFreePooledSPSCQueue']]],
-  ['publish_51',['publish',['../classros2__control_1_1CompletedExecutionRecord.html#a26540815830bb2360b761501c4b44177',1,'ros2_control::CompletedExecutionRecord']]],
+  ['publish_51',['publish',['../classrealtime__tools_1_1RealtimeTripleBuffer.html#a9d9cc19b0bc908e77eb3606fa491850a',1,'realtime_tools::RealtimeTripleBuffer::publish()'],['../classros2__control_1_1CompletedExecutionRecord.html#a26540815830bb2360b761501c4b44177',1,'ros2_control::CompletedExecutionRecord::publish()']]],
   ['publish_20data_20at_20the_20same_20rate_52',['All cameras will publish data at the same rate',['../classmujoco__ros2__control__plugins_1_1CameraPlugin.html#autotoc_md2',1,'']]],
   ['publish_5fmarkers_53',['publish_markers',['../classmujoco__ros2__control__plugins_1_1ExternalWrenchPlugin.html#a45e2b3128b0ec6fb7e54259f57661bd9',1,'mujoco_ros2_control_plugins::ExternalWrenchPlugin']]],
   ['publisherforwardposition_54',['PublisherForwardPosition',['../classros2__controllers__test__nodes_1_1publisher__forward__position__controller_1_1PublisherForwardPosition.html',1,'ros2_controllers_test_nodes::publisher_forward_position_controller']]],

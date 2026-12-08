@@ -8,7 +8,8 @@ var searchData=
   ['has_5fcommand_5',['has_command',['../classhardware__interface_1_1HardwareComponentInterface.html#a56f1acebeddde90d5a30e5fdf9e08576',1,'hardware_interface::HardwareComponentInterface']]],
   ['has_5fitem_6',['has_item',['../namespaceros2__control.html#a4ff7eb2724f2be931b1691521a766e21',1,'ros2_control']]],
   ['has_5flogging_5finterface_7',['has_logging_interface',['../classjoint__limits_1_1JointLimiterInterface.html#a544461c7cf11e73232d464a9f1457983',1,'joint_limits::JointLimiterInterface']]],
-  ['has_5fparameter_5finterface_8',['has_parameter_interface',['../classjoint__limits_1_1JointLimiterInterface.html#a623d4bfc1047890bcb830de96dcfad0a',1,'joint_limits::JointLimiterInterface']]],
-  ['has_5frealtime_5fkernel_9',['has_realtime_kernel',['../namespacerealtime__tools.html#ad4cb60d6a9fea8090ae1fd793a2c4222',1,'realtime_tools']]],
-  ['has_5fstate_10',['has_state',['../classhardware__interface_1_1HardwareComponentInterface.html#af161dd9e1d9517b49cbcd8cfded29b52',1,'hardware_interface::HardwareComponentInterface']]]
+  ['has_5fnew_5fdata_8',['has_new_data',['../classrealtime__tools_1_1RealtimeTripleBuffer.html#abbdd2883b81d85a4f5e43c3e7023570c',1,'realtime_tools::RealtimeTripleBuffer']]],
+  ['has_5fparameter_5finterface_9',['has_parameter_interface',['../classjoint__limits_1_1JointLimiterInterface.html#a623d4bfc1047890bcb830de96dcfad0a',1,'joint_limits::JointLimiterInterface']]],
+  ['has_5frealtime_5fkernel_10',['has_realtime_kernel',['../namespacerealtime__tools.html#ad4cb60d6a9fea8090ae1fd793a2c4222',1,'realtime_tools']]],
+  ['has_5fstate_11',['has_state',['../classhardware__interface_1_1HardwareComponentInterface.html#af161dd9e1d9517b49cbcd8cfded29b52',1,'hardware_interface::HardwareComponentInterface']]]
 ];

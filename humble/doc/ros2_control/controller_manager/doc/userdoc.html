@@ -186,6 +186,10 @@ Alternatives to the standard kernel include</p>
 </ul>
 <p>Though installing a realtime-kernel will definitely get the best results when it comes to low
 jitter, using a lowlatency kernel can improve things a lot with being really easy to install.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Avoid using the <code class="docutils literal notranslate"><span class="pre">get_state()</span></code> method of a controller in the real-time control loop, it is neither real-time safe nor thread-safe on Humble. Use <code class="docutils literal notranslate"><span class="pre">get_lifecycle_id()</span></code> instead.</p>
+</div>
 </section>
 <section id="subscribers">
 <h2>Subscribers<a class="headerlink" href="#subscribers" title="Link to this heading"></a></h2>

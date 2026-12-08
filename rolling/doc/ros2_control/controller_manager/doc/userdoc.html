@@ -61,6 +61,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#publishers">Publishers</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#subscribers">Subscribers</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#parameters">Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#controller-parameters">Controller Parameters</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#determinism">Determinism</a><ul>
@@ -548,6 +549,24 @@ The window advances in steps of a tenth of its duration, so it covers between 90
 <span class="w">    </span><span class="nt">update_rate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100.0</span>
 </pre></div>
 </div>
+</section>
+<section id="controller-parameters">
+<h3>Controller Parameters<a class="headerlink" href="#controller-parameters" title="Link to this heading"></a></h3>
+<p>The following parameters are declared by <code class="docutils literal notranslate"><span class="pre">controller_interface</span></code> on the node of every controller,
+independent of whether it runs synchronously or <a class="reference internal" href="running_controllers_asynchronously.html#running-controllers-asynchronously"><span class="std std-ref">asynchronously</span></a>.
+<code class="docutils literal notranslate"><span class="pre">update_rate</span></code> and <code class="docutils literal notranslate"><span class="pre">is_async</span></code> are read during the configure transition; <code class="docutils literal notranslate"><span class="pre">type</span></code> is declared read-only for documentation and validation of the parameter file only.</p>
+<dl>
+<dt>update_rate (int)</dt><dd><p>The rate in Hz at which the controller’s <code class="docutils literal notranslate"><span class="pre">update()</span></code> is triggered. If not set, it is initialized to the update rate of the controller manager. <code class="docutils literal notranslate"><span class="pre">0</span></code> keeps the current effective rate, which is the controller manager’s rate unless a previous configure transition changed it. A rate higher than the controller manager’s rate is capped to it, and a rate that does not divide the controller manager’s rate is rounded to the closest achievable one. Negative values make the configure transition fail. Read during the configure transition.</p>
+<p>Default:  0</p>
+</dd>
+<dt>is_async (bool)</dt><dd><p>If set to <code class="docutils literal notranslate"><span class="pre">true</span></code>, the controller runs its <code class="docutils literal notranslate"><span class="pre">update()</span></code> method asynchronously in its own thread, configured via the <code class="docutils literal notranslate"><span class="pre">async_parameters</span></code> namespace. Read during the configure transition.</p>
+<p>Default:  false</p>
+</dd>
+<dt>type (string)</dt><dd><p>The controller plugin type, e.g., <code class="docutils literal notranslate"><span class="pre">joint_state_broadcaster/JointStateBroadcaster</span></code>. The spawner reads it from the controller’s section of the parameter file and sets it on the controller manager as <code class="docutils literal notranslate"><span class="pre">&lt;controller_name&gt;.type</span></code>. It is empty unless set in the controller’s own section of the parameter file. The controller itself does not use it; it is declared so the parameter file can be documented and validated.</p>
+<p>Read only: True</p>
+<p>Default:  “”</p>
+</dd>
+</dl>
 </section>
 </section>
 <section id="determinism">
