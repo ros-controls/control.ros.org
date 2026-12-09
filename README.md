@@ -37,13 +37,13 @@ which will create `~/reviews/reviewers_stats_with_graph.html`. Then you can buil
 1. If you are running inside a docker container, be sure to open a port so the website can be accessed.
 2. Install doxygen and graphviz: `sudo apt install doxygen graphviz`
 3. `python3 -m pip install -r requirements.txt`
-4. Install generate_parameter_library>0.3.3. If it is not installed as a ROS 2 package already, install it as python module from source
+4. Install generate_parameter_library>0.3.3. If it is not installed as a ROS 2 package already, install it as python module from source. Since 1.5.0 the generator depends on `generate_parameter_library_runtime_py`, which is not on PyPI and has to be installed from the same clone
 
     ```bash
     cd
     git clone https://github.com/PickNikRobotics/generate_parameter_library.git
-    cd generate_parameter_library/generate_parameter_library_py/
-    python3 -m pip install .
+    cd generate_parameter_library
+    python3 -m pip install ./generate_parameter_library_runtime_py ./generate_parameter_library_py
     ```
 
 5. Building of the documentation. Depends on what you want to do. See either single version or multiversion below.
