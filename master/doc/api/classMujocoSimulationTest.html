@@ -123,6 +123,14 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>initialize_sim</b> ()
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>wait_until</b> (std::function&lt; bool()&gt; condition, std::chrono::milliseconds timeout=std::chrono::seconds(5), std::chrono::milliseconds poll_interval=std::chrono::milliseconds(10))</td></tr>
 <tr class="memitem:aef9e682466bbe8a2cb117afb7e283064" id="r_aef9e682466bbe8a2cb117afb7e283064"><td class="memItemLeft" align="right" valign="top"><a id="aef9e682466bbe8a2cb117afb7e283064" name="aef9e682466bbe8a2cb117afb7e283064"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>wait_for_pause</b> ()</td></tr>
+<tr class="memitem:ae3ac179599e4ef3227dfbfc4df39758c" id="r_ae3ac179599e4ef3227dfbfc4df39758c"><td class="memItemLeft" align="right" valign="top"><a id="ae3ac179599e4ef3227dfbfc4df39758c" name="ae3ac179599e4ef3227dfbfc4df39758c"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>set_paused</b> (bool paused)</td></tr>
+<tr class="memitem:aec549bdace0c8dfd55d5e0f696f561d3" id="r_aec549bdace0c8dfd55d5e0f696f561d3"><td class="memItemLeft" align="right" valign="top"><a id="aec549bdace0c8dfd55d5e0f696f561d3" name="aec549bdace0c8dfd55d5e0f696f561d3"></a>
+auto&#160;</td><td class="memItemRight" valign="bottom"><b>request_steps</b> (uint32_t steps)</td></tr>
+<tr class="memitem:a5dea49d2ed0f578c6479255fea553550" id="r_a5dea49d2ed0f578c6479255fea553550"><td class="memItemLeft" align="right" valign="top"><a id="a5dea49d2ed0f578c6479255fea553550" name="a5dea49d2ed0f578c6479255fea553550"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>start_paused</b> ()</td></tr>
+<tr class="memitem:ab9c1166e702b02381f871f3c6b396a01" id="r_ab9c1166e702b02381f871f3c6b396a01"><td class="memItemLeft" align="right" valign="top"><a id="ab9c1166e702b02381f871f3c6b396a01" name="ab9c1166e702b02381f871f3c6b396a01"></a>
+std::string&#160;</td><td class="memItemRight" valign="bottom"><b>service_namespace</b> () const</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-static-methods" class="groupheader"><a id="pro-static-methods" name="pro-static-methods"></a>
 Static Protected Member Functions</h2></td></tr>
@@ -133,6 +141,10 @@ static void&#160;</td><td class="memItemRight" valign="bottom"><b>TearDownTestSu
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
+<tr class="memitem:a44daf5a6d70c2a044c6479314293cf82" id="r_a44daf5a6d70c2a044c6479314293cf82"><td class="memItemLeft" align="right" valign="top"><a id="a44daf5a6d70c2a044c6479314293cf82" name="a44daf5a6d70c2a044c6479314293cf82"></a>
+rclcpp::Client&lt; mujoco_ros2_control_msgs::srv::SetPause &gt;::SharedPtr&#160;</td><td class="memItemRight" valign="bottom"><b>pause_client_</b></td></tr>
+<tr class="memitem:a3527ff94f408fea3f978f0dddc05a177" id="r_a3527ff94f408fea3f978f0dddc05a177"><td class="memItemLeft" align="right" valign="top"><a id="a3527ff94f408fea3f978f0dddc05a177" name="a3527ff94f408fea3f978f0dddc05a177"></a>
+rclcpp::Client&lt; mujoco_ros2_control_msgs::srv::StepSimulation &gt;::SharedPtr&#160;</td><td class="memItemRight" valign="bottom"><b>step_client_</b></td></tr>
 <tr class="memitem:abb38efaf6688f5fc9825f95b23d4f7bf" id="r_abb38efaf6688f5fc9825f95b23d4f7bf"><td class="memItemLeft" align="right" valign="top"><a id="abb38efaf6688f5fc9825f95b23d4f7bf" name="abb38efaf6688f5fc9825f95b23d4f7bf"></a>
 rclcpp::Node::SharedPtr&#160;</td><td class="memItemRight" valign="bottom"><b>node_</b></td></tr>
 <tr class="memitem:a671bf10a07245198cd32669f86937e2f" id="r_a671bf10a07245198cd32669f86937e2f"><td class="memItemLeft" align="right" valign="top"><a id="a671bf10a07245198cd32669f86937e2f" name="a671bf10a07245198cd32669f86937e2f"></a>
