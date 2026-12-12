@@ -137,11 +137,12 @@ controller_interface::return_type&#160;</td><td class="memItemRight" valign="bot
 controller_interface::return_type&#160;</td><td class="memItemRight" valign="bottom"><b>cleanup_controller</b> (const std::string &amp;controller_name)</td></tr>
 <tr class="memitem:a4b454995e68e62ed84148fde23db9062" id="r_a4b454995e68e62ed84148fde23db9062"><td class="memItemLeft" align="right" valign="top"><a id="a4b454995e68e62ed84148fde23db9062" name="a4b454995e68e62ed84148fde23db9062"></a>
 std::vector&lt; <a class="el" href="structcontroller__manager_1_1ControllerSpec.html">ControllerSpec</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>get_loaded_controllers</b> () const</td></tr>
-<tr class="memitem:a894f5e98c5ddadac18eca3bcf1cd9c36" id="r_a894f5e98c5ddadac18eca3bcf1cd9c36"><td class="memTemplParams" colspan="2"><a id="a894f5e98c5ddadac18eca3bcf1cd9c36" name="a894f5e98c5ddadac18eca3bcf1cd9c36"></a>
-template&lt;typename T, typename std::enable_if&lt; std::is_convertible&lt; T *, <a class="el" href="classcontroller__interface_1_1ControllerInterfaceBase.html">controller_interface::ControllerInterfaceBase</a> * &gt;::value, T &gt;::type * = nullptr&gt; </td></tr>
-<tr class="memitem:a894f5e98c5ddadac18eca3bcf1cd9c36 template"><td class="memItemLeft" align="right" valign="top">controller_interface::ControllerInterfaceBaseSharedPtr&#160;</td><td class="memItemRight" valign="bottom"><b>add_controller</b> (std::shared_ptr&lt; T &gt; controller, const std::string &amp;controller_name, const std::string &amp;controller_type)</td></tr>
+<tr class="memitem:a894f5e98c5ddadac18eca3bcf1cd9c36" id="r_a894f5e98c5ddadac18eca3bcf1cd9c36"><td class="memTemplParams" colspan="2">template&lt;typename T, typename std::enable_if&lt; std::is_convertible&lt; T *, <a class="el" href="classcontroller__interface_1_1ControllerInterfaceBase.html">controller_interface::ControllerInterfaceBase</a> * &gt;::value, T &gt;::type * = nullptr&gt; </td></tr>
+<tr class="memitem:a894f5e98c5ddadac18eca3bcf1cd9c36 template"><td class="memItemLeft" align="right" valign="top">controller_interface::ControllerInterfaceBaseSharedPtr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a894f5e98c5ddadac18eca3bcf1cd9c36">add_controller</a> (std::shared_ptr&lt; T &gt; controller, const std::string &amp;controller_name, const std::string &amp;controller_type)</td></tr>
+<tr class="memdesc:a894f5e98c5ddadac18eca3bcf1cd9c36"><td class="mdescLeft">&#160;</td><td class="mdescRight">add_controller adds an already created controller to the controller manager.  <br /></td></tr>
 <tr class="memitem:a81b69d9cfa0659f4bbe532b3fb68e1a0" id="r_a81b69d9cfa0659f4bbe532b3fb68e1a0"><td class="memItemLeft" align="right" valign="top"><a id="a81b69d9cfa0659f4bbe532b3fb68e1a0" name="a81b69d9cfa0659f4bbe532b3fb68e1a0"></a>
 controller_interface::ControllerInterfaceBaseSharedPtr&#160;</td><td class="memItemRight" valign="bottom"><b>add_controller</b> (const <a class="el" href="structcontroller__manager_1_1ControllerSpec.html">ControllerSpec</a> &amp;controller_spec)</td></tr>
+<tr class="memdesc:a81b69d9cfa0659f4bbe532b3fb68e1a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as the add_controller overload above, but takes a prepared <a class="el" href="structcontroller__manager_1_1ControllerSpec.html" title="Controller Specification.">ControllerSpec</a>. <br /></td></tr>
 <tr class="memitem:acca3477dbb98147fcaf361459305da51" id="r_acca3477dbb98147fcaf361459305da51"><td class="memItemLeft" align="right" valign="top">controller_interface::return_type&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acca3477dbb98147fcaf361459305da51">configure_controller</a> (const std::string &amp;controller_name)</td></tr>
 <tr class="memdesc:acca3477dbb98147fcaf361459305da51"><td class="mdescLeft">&#160;</td><td class="mdescRight">configure_controller Configure controller by name calling their "configure" method.  <br /></td></tr>
 <tr class="memitem:a47ba7e385d13ad28a0ba067af28256b4" id="r_a47ba7e385d13ad28a0ba067af28256b4"><td class="memItemLeft" align="right" valign="top">controller_interface::return_type&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a47ba7e385d13ad28a0ba067af28256b4">switch_controller</a> (const std::vector&lt; std::string &gt; &amp;<a class="el" href="#ab9e79fd8a3318eaf549400ab9a7458d9">activate_controllers</a>, const std::vector&lt; std::string &gt; &amp;<a class="el" href="#aadedce31782a0ba1378c1a09d39c55bf">deactivate_controllers</a>, int strictness, bool activate_asap=kWaitForAllResources, const rclcpp::Duration &amp;timeout=rclcpp::Duration::from_nanoseconds(kInfiniteTimeout))</td></tr>
@@ -258,6 +259,45 @@ std::unique_ptr&lt; <a class="el" href="classhardware__interface_1_1ResourceMana
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a894f5e98c5ddadac18eca3bcf1cd9c36" name="a894f5e98c5ddadac18eca3bcf1cd9c36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a894f5e98c5ddadac18eca3bcf1cd9c36">&#9670;&#160;</a></span>add_controller()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename std::enable_if&lt; std::is_convertible&lt; T *, <a class="el" href="classcontroller__interface_1_1ControllerInterfaceBase.html">controller_interface::ControllerInterfaceBase</a> * &gt;::value, T &gt;::type * = nullptr&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">controller_interface::ControllerInterfaceBaseSharedPtr controller_manager::ControllerManager::add_controller </td>
+          <td>(</td>
+          <td class="paramtype">std::shared_ptr&lt; T &gt;</td>          <td class="paramname"><span class="paramname"><em>controller</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>controller_name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>controller_type</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>add_controller adds an already created controller to the controller manager. </p>
+<p>On success, the controller's execution time and periodicity statistics are registered under the prefixes "&lt;controller_name&gt;.stats/execution_time" and "&lt;controller_name&gt;.stats/periodicity" in the controller manager statistics. The fields registered under each prefix are "max", "min", "average", "standard_deviation", "sample_count", and "current_value"; unload_controller unregisters them. </p><dl class="section return"><dt>Returns</dt><dd>the added controller, or nullptr if it couldn't be added. </dd></dl>
 
 </div>
 </div>
