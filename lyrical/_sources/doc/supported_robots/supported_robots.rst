@@ -39,6 +39,7 @@ Official (supported by robot manufacturer)
 - `Clearpath Robotics Ridgeback R100 <https://docs.clearpathrobotics.com/docs_robots/indoor_robots/ridgeback/user_manual_ridgeback>`_
 - `Clearpath Robotics Warthog W200 <https://docs.clearpathrobotics.com/docs_robots/outdoor_robots/warthog/user_manual_warthog>`_
 - `Denso Robots - 4-Axis (SCARA) robots, 5-and 6-Axis robots, and Collaborative robots (not OSS type) <https://github.com/DENSORobot/denso_robot_ros2>`_
+- `Doosan Robotics <https://github.com/DoosanRobotics/doosan-robot2>`_
 - `Fanuc <https://github.com/FANUC-CORPORATION/fanuc_driver>`_
 - `Flexiv Robotics Rizon robots <https://github.com/flexivrobotics/flexiv_ros2>`_
 - `Franka Robotics - Franka Research 3 (FR3) <https://github.com/frankaemika/franka_ros2>`_
