@@ -114,8 +114,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a9535b618c2466f765d84228baa97aa41" id="r_a9535b618c2466f765d84228baa97aa41"><td class="memItemLeft" align="right" valign="top"><a id="a9535b618c2466f765d84228baa97aa41" name="a9535b618c2466f765d84228baa97aa41"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>MujocoSimulation</b> ()=default</td></tr>
 <tr class="memdesc:a9535b618c2466f765d84228baa97aa41"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a new Mujoco Simulation object. This is a no-op until initialization. <br /></td></tr>
-<tr class="memitem:afdf18c28acef8235222d164f7df31904" id="r_afdf18c28acef8235222d164f7df31904"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afdf18c28acef8235222d164f7df31904">initialize</a> (rclcpp::Node::SharedPtr node, const std::string &amp;model_path, const std::string &amp;mujoco_model_topic, double sim_speed_factor, bool headless)</td></tr>
-<tr class="memdesc:afdf18c28acef8235222d164f7df31904"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct the Simulate application and start the UI thread (if not headless).  <br /></td></tr>
+<tr class="memitem:a63c456e84b0200f79a29687b7b3cf776" id="r_a63c456e84b0200f79a29687b7b3cf776"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a63c456e84b0200f79a29687b7b3cf776">initialize</a> (rclcpp::Node::SharedPtr node, const std::string &amp;model_path, const std::string &amp;mujoco_model_topic, double sim_speed_factor, bool headless, const std::string &amp;camera_tracked_body)</td></tr>
+<tr class="memdesc:a63c456e84b0200f79a29687b7b3cf776"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct the Simulate application and start the UI thread (if not headless).  <br /></td></tr>
 <tr class="memitem:a68f8175f19fb2890fa64b13dbbf785ee" id="r_a68f8175f19fb2890fa64b13dbbf785ee"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68f8175f19fb2890fa64b13dbbf785ee">apply_keyframe</a> (const std::string &amp;keyframe_name)</td></tr>
 <tr class="memdesc:a68f8175f19fb2890fa64b13dbbf785ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply a keyframe to the simulation by name.  <br /></td></tr>
 <tr class="memitem:a0ed9f1c07a91776d2ec49a2829d4b05e" id="r_a0ed9f1c07a91776d2ec49a2829d4b05e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0ed9f1c07a91776d2ec49a2829d4b05e">capture_initial_state</a> ()</td></tr>
@@ -136,6 +136,8 @@ mjModel *&#160;</td><td class="memItemRight" valign="bottom"><b>model</b> ()</td
 <tr class="memdesc:aab720c2985e5e474b47014af4aea932b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accessor for the mujoco model. <br /></td></tr>
 <tr class="memitem:aaf4b131af2b06a84290570f7065257b7" id="r_aaf4b131af2b06a84290570f7065257b7"><td class="memItemLeft" align="right" valign="top">mjData *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaf4b131af2b06a84290570f7065257b7">data</a> ()</td></tr>
 <tr class="memdesc:aaf4b131af2b06a84290570f7065257b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accessor for the raw mujoco simulation data.  <br /></td></tr>
+<tr class="memitem:aad1a2d1908bee82642f1b17849255297" id="r_aad1a2d1908bee82642f1b17849255297"><td class="memItemLeft" align="right" valign="top">const mjvCamera &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aad1a2d1908bee82642f1b17849255297">camera</a> () const</td></tr>
+<tr class="memdesc:aad1a2d1908bee82642f1b17849255297"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accessor for the viewer camera.  <br /></td></tr>
 <tr class="memitem:a14ea07246e3eb5e7da387120a31a0ce8" id="r_a14ea07246e3eb5e7da387120a31a0ce8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a14ea07246e3eb5e7da387120a31a0ce8">reset_world_state</a> (bool fill_initial_state)</td></tr>
 <tr class="memdesc:a14ea07246e3eb5e7da387120a31a0ce8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset simulation state (qpos/qvel/ctrl/sensors/forces) to the captured initial state.  <br /></td></tr>
 <tr class="memitem:a01895aa4d4a8af2671ba50a3ebdd80f2" id="r_a01895aa4d4a8af2671ba50a3ebdd80f2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a01895aa4d4a8af2671ba50a3ebdd80f2">set_free_joint_states</a> (const std::vector&lt; mujoco_ros2_control_msgs::msg::FreeJointState &gt; &amp;free_joints, std::string &amp;error_message)</td></tr>
@@ -279,6 +281,34 @@ std::recursive_mutex &amp;&#160;</td><td class="memItemRight" valign="bottom"><b
 
 </div>
 </div>
+<a id="aad1a2d1908bee82642f1b17849255297" name="aad1a2d1908bee82642f1b17849255297"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad1a2d1908bee82642f1b17849255297">&#9670;&#160;</a></span>camera()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const mjvCamera &amp; mujoco_ros2_control::MujocoSimulation::camera </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Accessor for the viewer camera. </p>
+<p>The Simulate app holds a reference to this camera, so it reflects the live view state. </p>
+
+</div>
+</div>
 <a id="a0ed9f1c07a91776d2ec49a2829d4b05e" name="a0ed9f1c07a91776d2ec49a2829d4b05e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0ed9f1c07a91776d2ec49a2829d4b05e">&#9670;&#160;</a></span>capture_initial_state()</h2>
 
@@ -387,8 +417,8 @@ std::recursive_mutex &amp;&#160;</td><td class="memItemRight" valign="bottom"><b
 
 </div>
 </div>
-<a id="afdf18c28acef8235222d164f7df31904" name="afdf18c28acef8235222d164f7df31904"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afdf18c28acef8235222d164f7df31904">&#9670;&#160;</a></span>initialize()</h2>
+<a id="a63c456e84b0200f79a29687b7b3cf776" name="a63c456e84b0200f79a29687b7b3cf776"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63c456e84b0200f79a29687b7b3cf776">&#9670;&#160;</a></span>initialize()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -416,7 +446,12 @@ std::recursive_mutex &amp;&#160;</td><td class="memItemRight" valign="bottom"><b
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>headless</em></span>&#160;)</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>headless</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>camera_tracked_body</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">

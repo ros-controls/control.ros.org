@@ -101,7 +101,7 @@ General discussions
 
 ======================================================================
 
-Built on 2026-12-13 at 05:39 GMT
+Built on 2026-12-14 at 05:45 GMT
 
 
 
@@ -3276,6 +3276,10 @@ Specify it in your URDF and point to a valid MJCF on launch:
        <!-- Optional: run the simulator without a GUI window. Defaults to false. -->
        <param name="headless">false</param>
 
+       <!-- Optional: name of a body for the viewer camera to track on startup. When set, the
+            camera starts in tracking mode instead of the default free camera. -->
+       <param name="camera_tracked_body">base_link</param>
+
        <!-- Optional: name of a MuJoCo free joint whose odometry is published as a
             nav_msgs/Odometry message. -->
        <param name="odom_free_joint_name">floating_base_joint</param>
@@ -3306,6 +3310,8 @@ URDF value, so the URDF does not need to change per run.
 | "initial_keyframe"                  | string          | empty (no keyframe)                                |
 +-------------------------------------+-----------------+----------------------------------------------------+
 | "override_start_position_file"      | string          | empty (not used)                                   |
++-------------------------------------+-----------------+----------------------------------------------------+
+| "camera_tracked_body"               | string          | empty (default free camera)                        |
 +-------------------------------------+-----------------+----------------------------------------------------+
 | "odom_free_joint_name"              | string          | "floating_base_joint"                              |
 +-------------------------------------+-----------------+----------------------------------------------------+
@@ -8580,7 +8586,7 @@ files:
 ---------
 
    $ ros2 run controller_manager spawner -h
-   usage: spawner [-h] [-c CONTROLLER_MANAGER] [-p PARAM_FILE] [--load-only] [--inactive] [--reconfigure] [-u] [--controller-manager-timeout CONTROLLER_MANAGER_TIMEOUT] [--switch-timeout SWITCH_TIMEOUT] [--service-call-timeout SERVICE_CALL_TIMEOUT] [--activate-as-group] [--switch-asap | --no-switch-asap] [--controller-ros-args CONTROLLER_ROS_ARGS] controller_names [controller_names ...]
+   usage: spawner [-h] [-c CONTROLLER_MANAGER] [-p PARAM_FILE] [--load-only] [--inactive] [--reconfigure] [-u] [--unload-on-configure-failure | --no-unload-on-configure-failure] [--controller-manager-timeout CONTROLLER_MANAGER_TIMEOUT] [--switch-timeout SWITCH_TIMEOUT] [--service-call-timeout SERVICE_CALL_TIMEOUT] [--activate-as-group] [--switch-asap | --no-switch-asap] [--controller-ros-args CONTROLLER_ROS_ARGS] controller_names [controller_names ...]
 
    positional arguments:
      controller_names      List of controllers
@@ -8595,6 +8601,8 @@ files:
      --inactive            Load and configure the controller, however do not activate them
      --reconfigure         Cleanup and configure the controller again
      -u, --unload-on-kill  Wait until this application is interrupted (SIGINT or SIGTERM) and deactivate/unload controllers
+     --unload-on-configure-failure, --no-unload-on-configure-failure
+                           Unload the controller if it fails to configure, so it can be spawned again with fixed parameters
      --controller-manager-timeout CONTROLLER_MANAGER_TIMEOUT
                            Time to wait for the controller manager service to be available
      --switch-timeout SWITCH_TIMEOUT
@@ -8613,6 +8621,10 @@ files:
 
    With ``--unload-on-kill``, the first SIGINT or SIGTERM starts the deactivate/unload sequence and any further
    SIGINT/SIGTERM is ignored until it finishes, so pressing Ctrl-C repeatedly cannot leave controllers loaded.
+
+   By default, the spawner unloads a controller that fails to configure before exiting with an error, so it can be
+   spawned again after the parameters are fixed. With ``--no-unload-on-configure-failure``, the controller stays loaded
+   in the ``unconfigured`` state; spawning it again then does not reload the parameter files.
 
 Note:
 
@@ -8665,7 +8677,7 @@ remapping topics, the following command can be used:
    Usage: spawner [global_options] --controller <name> [controller_options] --controller <name> ...
 
    Global Options:
-   usage: spawner [-c CONTROLLER_MANAGER] [--controller-manager-timeout CONTROLLER_MANAGER_TIMEOUT] [--switch-timeout SWITCH_TIMEOUT] [--service-call-timeout SERVICE_CALL_TIMEOUT] [--activate-as-group] [--switch-asap | --no-switch-asap] [-u] [-h]
+   usage: spawner [-c CONTROLLER_MANAGER] [--controller-manager-timeout CONTROLLER_MANAGER_TIMEOUT] [--switch-timeout SWITCH_TIMEOUT] [--service-call-timeout SERVICE_CALL_TIMEOUT] [--activate-as-group] [--switch-asap | --no-switch-asap] [-u] [--unload-on-configure-failure | --no-unload-on-configure-failure] [-h]
 
    options:
      -c CONTROLLER_MANAGER, --controller-manager CONTROLLER_MANAGER
@@ -8680,6 +8692,8 @@ remapping topics, the following command can be used:
      --switch-asap, --no-switch-asap
                            Switch controllers as soon as possible
      -u, --unload-on-kill  Deactivate the active controllers and unload them on SIGINT or SIGTERM
+     --unload-on-configure-failure, --no-unload-on-configure-failure
+                           Unload the controller if it fails to configure, so it can be spawned again with fixed parameters
      -h, --help            Show help
 
    Controller Options:
@@ -9795,6 +9809,52 @@ controller_manager
          ],
      )
 
+* "controller_manager.test_utils" is deprecated in favor of the new
+  "controller_manager_testing" package (#3819). It still works, prints
+  a "FutureWarning" and will be removed after Lyrical, together with
+  "controller_manager"'s runtime dependency on
+  "controller_manager_testing". From then on, "controller_manager" no
+  longer installs "launch_testing_ros". Packages whose tests use the
+  helpers have to add
+
+     <test_depend>controller_manager_testing</test_depend>
+
+  to their "package.xml" and change
+
+     from controller_manager.test_utils import check_controllers_running, check_node_running
+
+  to
+
+     from controller_manager_testing.test_utils import check_controllers_running, check_node_running
+
+  Packages that import "launch_testing_ros" themselves, e.g., for
+  "WaitForTopics", have to declare
+  "<test_depend>launch_testing_ros</test_depend>". If the
+  "list_controllers" service cannot be reached,
+  "check_controllers_running" from
+  "controller_manager_testing.test_utils" raises a "RuntimeError", as
+  "ServiceNotFoundError" is defined in "controller_manager".
+  "controller_manager.test_utils" still raises "ServiceNotFoundError".
+
+* The "spawner" now unloads a controller that fails to configure.
+  (#3899) To keep the previous behavior, where the controller stays
+  loaded in the "unconfigured" state, pass "--no-unload-on-configure-
+  failure":
+
+     spawner_node = Node(
+         package="controller_manager",
+         executable="spawner",
+         arguments=["diffbot_base_controller"],
+     )
+
+  to
+
+     spawner_node = Node(
+         package="controller_manager",
+         executable="spawner",
+         arguments=["diffbot_base_controller", "--no-unload-on-configure-failure"],
+     )
+
 
 hardware_interface
 ==================
@@ -10073,6 +10133,11 @@ controller_manager
   Use the new "--reconfigure" argument to cleanup and configure it
   again. (#3196)
 
+* The "spawner" now unloads a controller that fails to configure, so
+  it can be spawned again with fixed parameters. Use "--no-unload-on-
+  configure-failure" to leave it loaded in the "unconfigured" state.
+  (#3899)
+
 * The "spawner" and "ros2 control load_controller" now accept
   parameter files with the controller namespace split across nested
   keys (e.g. "/ns: {controller: {ros__parameters: ...}}"), with or
@@ -10105,6 +10170,15 @@ controller_manager
   duplicate load no longer leaves stale or duplicate entries.
   Controllers added through "add_controller" now also get these
   statistics. (#3879)
+
+* The launch test helpers of "controller_manager.test_utils" moved to
+  the new "controller_manager_testing" package.
+  "controller_manager.test_utils" still re-exports them with a
+  "FutureWarning" and will be removed after Lyrical. Then
+  "controller_manager" also drops its runtime dependency on
+  "controller_manager_testing", so installing it no longer pulls in
+  "launch_testing_ros" and "launch_testing". See the migration guide.
+  (#3819)
 
 
 hardware_interface

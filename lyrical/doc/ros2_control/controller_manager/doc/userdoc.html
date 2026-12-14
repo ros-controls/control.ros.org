@@ -736,7 +736,7 @@ This occurs whether the Nodes are siblings or exist in a hierarchy.</p>
 <section id="spawner">
 <h3><code class="docutils literal notranslate"><span class="pre">spawner</span></code><a class="headerlink" href="#spawner" title="Link to this heading"></a></h3>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>controller_manager<span class="w"> </span>spawner<span class="w"> </span>-h
-<span class="go">usage: spawner [-h] [-c CONTROLLER_MANAGER] [-p PARAM_FILE] [--load-only] [--inactive] [--reconfigure] [-u] [--controller-manager-timeout CONTROLLER_MANAGER_TIMEOUT] [--switch-timeout SWITCH_TIMEOUT] [--service-call-timeout SERVICE_CALL_TIMEOUT] [--activate-as-group] [--switch-asap | --no-switch-asap] [--controller-ros-args CONTROLLER_ROS_ARGS] controller_names [controller_names ...]</span>
+<span class="go">usage: spawner [-h] [-c CONTROLLER_MANAGER] [-p PARAM_FILE] [--load-only] [--inactive] [--reconfigure] [-u] [--unload-on-configure-failure | --no-unload-on-configure-failure] [--controller-manager-timeout CONTROLLER_MANAGER_TIMEOUT] [--switch-timeout SWITCH_TIMEOUT] [--service-call-timeout SERVICE_CALL_TIMEOUT] [--activate-as-group] [--switch-asap | --no-switch-asap] [--controller-ros-args CONTROLLER_ROS_ARGS] controller_names [controller_names ...]</span>
 
 <span class="go">positional arguments:</span>
 <span class="go">  controller_names      List of controllers</span>
@@ -751,6 +751,8 @@ This occurs whether the Nodes are siblings or exist in a hierarchy.</p>
 <span class="go">  --inactive            Load and configure the controller, however do not activate them</span>
 <span class="go">  --reconfigure         Cleanup and configure the controller again</span>
 <span class="go">  -u, --unload-on-kill  Wait until this application is interrupted (SIGINT or SIGTERM) and deactivate/unload controllers</span>
+<span class="go">  --unload-on-configure-failure, --no-unload-on-configure-failure</span>
+<span class="go">                        Unload the controller if it fails to configure, so it can be spawned again with fixed parameters</span>
 <span class="go">  --controller-manager-timeout CONTROLLER_MANAGER_TIMEOUT</span>
 <span class="go">                        Time to wait for the controller manager service to be available</span>
 <span class="go">  --switch-timeout SWITCH_TIMEOUT</span>
@@ -769,6 +771,10 @@ This occurs whether the Nodes are siblings or exist in a hierarchy.</p>
 
 <span class="go">With ``--unload-on-kill``, the first SIGINT or SIGTERM starts the deactivate/unload sequence and any further</span>
 <span class="go">SIGINT/SIGTERM is ignored until it finishes, so pressing Ctrl-C repeatedly cannot leave controllers loaded.</span>
+
+<span class="go">By default, the spawner unloads a controller that fails to configure before exiting with an error, so it can be</span>
+<span class="go">spawned again after the parameters are fixed. With ``--no-unload-on-configure-failure``, the controller stays loaded</span>
+<span class="go">in the ``unconfigured`` state; spawning it again then does not reload the parameter files.</span>
 </pre></div>
 </div>
 <div class="admonition note">
@@ -818,7 +824,7 @@ This occurs whether the Nodes are siblings or exist in a hierarchy.</p>
 <span class="go">Usage: spawner [global_options] --controller &lt;name&gt; [controller_options] --controller &lt;name&gt; ...</span>
 
 <span class="go">Global Options:</span>
-<span class="go">usage: spawner [-c CONTROLLER_MANAGER] [--controller-manager-timeout CONTROLLER_MANAGER_TIMEOUT] [--switch-timeout SWITCH_TIMEOUT] [--service-call-timeout SERVICE_CALL_TIMEOUT] [--activate-as-group] [--switch-asap | --no-switch-asap] [-u] [-h]</span>
+<span class="go">usage: spawner [-c CONTROLLER_MANAGER] [--controller-manager-timeout CONTROLLER_MANAGER_TIMEOUT] [--switch-timeout SWITCH_TIMEOUT] [--service-call-timeout SERVICE_CALL_TIMEOUT] [--activate-as-group] [--switch-asap | --no-switch-asap] [-u] [--unload-on-configure-failure | --no-unload-on-configure-failure] [-h]</span>
 
 <span class="go">options:</span>
 <span class="go">  -c CONTROLLER_MANAGER, --controller-manager CONTROLLER_MANAGER</span>
@@ -833,6 +839,8 @@ This occurs whether the Nodes are siblings or exist in a hierarchy.</p>
 <span class="go">  --switch-asap, --no-switch-asap</span>
 <span class="go">                        Switch controllers as soon as possible</span>
 <span class="go">  -u, --unload-on-kill  Deactivate the active controllers and unload them on SIGINT or SIGTERM</span>
+<span class="go">  --unload-on-configure-failure, --no-unload-on-configure-failure</span>
+<span class="go">                        Unload the controller if it fails to configure, so it can be spawned again with fixed parameters</span>
 <span class="go">  -h, --help            Show help</span>
 
 <span class="go">Controller Options:</span>

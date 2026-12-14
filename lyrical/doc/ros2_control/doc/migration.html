@@ -307,6 +307,43 @@ It is recommended to use the <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 </li>
+<li><p><code class="docutils literal notranslate"><span class="pre">controller_manager.test_utils</span></code> is deprecated in favor of the new <code class="docutils literal notranslate"><span class="pre">controller_manager_testing</span></code> package (<a class="reference external" href="https://github.com/ros-controls/ros2_control/issues/3819">#3819</a>).
+It still works, prints a <code class="docutils literal notranslate"><span class="pre">FutureWarning</span></code> and will be removed after Lyrical, together with <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code>’s runtime dependency on <code class="docutils literal notranslate"><span class="pre">controller_manager_testing</span></code>.
+From then on, <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> no longer installs <code class="docutils literal notranslate"><span class="pre">launch_testing_ros</span></code>.
+Packages whose tests use the helpers have to add</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;test_depend&gt;</span>controller_manager_testing<span class="nt">&lt;/test_depend&gt;</span>
+</pre></div>
+</div>
+<p>to their <code class="docutils literal notranslate"><span class="pre">package.xml</span></code> and change</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">controller_manager.test_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_controllers_running</span><span class="p">,</span> <span class="n">check_node_running</span>
+</pre></div>
+</div>
+<p>to</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">controller_manager_testing.test_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_controllers_running</span><span class="p">,</span> <span class="n">check_node_running</span>
+</pre></div>
+</div>
+<p>Packages that import <code class="docutils literal notranslate"><span class="pre">launch_testing_ros</span></code> themselves, e.g., for <code class="docutils literal notranslate"><span class="pre">WaitForTopics</span></code>, have to declare <code class="docutils literal notranslate"><span class="pre">&lt;test_depend&gt;launch_testing_ros&lt;/test_depend&gt;</span></code>.
+If the <code class="docutils literal notranslate"><span class="pre">list_controllers</span></code> service cannot be reached, <code class="docutils literal notranslate"><span class="pre">check_controllers_running</span></code> from <code class="docutils literal notranslate"><span class="pre">controller_manager_testing.test_utils</span></code> raises a <code class="docutils literal notranslate"><span class="pre">RuntimeError</span></code>,
+as <code class="docutils literal notranslate"><span class="pre">ServiceNotFoundError</span></code> is defined in <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code>. <code class="docutils literal notranslate"><span class="pre">controller_manager.test_utils</span></code> still raises <code class="docutils literal notranslate"><span class="pre">ServiceNotFoundError</span></code>.</p>
+</li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">spawner</span></code> now unloads a controller that fails to configure. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3899">#3899</a>) To keep the previous behavior, where the
+controller stays loaded in the <code class="docutils literal notranslate"><span class="pre">unconfigured</span></code> state, pass <code class="docutils literal notranslate"><span class="pre">--no-unload-on-configure-failure</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">spawner_node</span> <span class="o">=</span> <span class="n">Node</span><span class="p">(</span>
+    <span class="n">package</span><span class="o">=</span><span class="s2">"controller_manager"</span><span class="p">,</span>
+    <span class="n">executable</span><span class="o">=</span><span class="s2">"spawner"</span><span class="p">,</span>
+    <span class="n">arguments</span><span class="o">=</span><span class="p">[</span><span class="s2">"diffbot_base_controller"</span><span class="p">],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>to</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">spawner_node</span> <span class="o">=</span> <span class="n">Node</span><span class="p">(</span>
+    <span class="n">package</span><span class="o">=</span><span class="s2">"controller_manager"</span><span class="p">,</span>
+    <span class="n">executable</span><span class="o">=</span><span class="s2">"spawner"</span><span class="p">,</span>
+    <span class="n">arguments</span><span class="o">=</span><span class="p">[</span><span class="s2">"diffbot_base_controller"</span><span class="p">,</span> <span class="s2">"--no-unload-on-configure-failure"</span><span class="p">],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</li>
 </ul>
 </section>
 <section id="hardware-interface">
