@@ -228,15 +228,19 @@ $(function() {
 <div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>  <span class="comment">// Filter</span></div>
 <div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>  data_out = b1_ * old_value + a1_ * filtered_old_value;</div>
 <div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>  filtered_old_value = data_out;</div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>  old_value = data_in;</div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span> </div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>  <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>}</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>  <span class="comment">// Keep the last finite input so a non-finite sample does not poison the next update.</span></div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>  <span class="keywordflow">if</span> (std::isfinite(data_in))</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>  {</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    old_value = data_in;</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>  }</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span> </div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>  <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>}</div>
 </div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span> </div>
-<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>}  <span class="comment">// namespace control_toolbox</span></div>
-<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span> </div>
-<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span><span class="preprocessor">#endif  </span><span class="comment">// CONTROL_TOOLBOX__LOW_PASS_FILTER_HPP_</span></div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span> </div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>}  <span class="comment">// namespace control_toolbox</span></div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span> </div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span><span class="preprocessor">#endif  </span><span class="comment">// CONTROL_TOOLBOX__LOW_PASS_FILTER_HPP_</span></div>
 <div class="ttc" id="aclasscontrol__toolbox_1_1LowPassFilter_html_a350af4646c96467efde61541adc80a31"><div class="ttname"><a href="classcontrol__toolbox_1_1LowPassFilter.html#a350af4646c96467efde61541adc80a31">control_toolbox::LowPassFilter::update</a></div><div class="ttdeci">bool update(const T &amp;data_in, T &amp;data_out)</div><div class="ttdoc">Applies one iteration of the IIR filter.</div><div class="ttdef"><b>Definition</b> low_pass_filter.hpp:192</div></div>
 <div class="ttc" id="aclasscontrol__toolbox_1_1LowPassFilter_html_a452aa49260c3b4d1401c97d31b2ec30f"><div class="ttname"><a href="classcontrol__toolbox_1_1LowPassFilter.html#a452aa49260c3b4d1401c97d31b2ec30f">control_toolbox::LowPassFilter::~LowPassFilter</a></div><div class="ttdeci">~LowPassFilter()</div><div class="ttdoc">Destructor of LowPassFilter class.</div><div class="ttdef"><b>Definition</b> low_pass_filter.hpp:140</div></div>
 <div class="ttc" id="aclasscontrol__toolbox_1_1LowPassFilter_html_ab72cd8e4a3451e5dd3d892fc4fd2431f"><div class="ttname"><a href="classcontrol__toolbox_1_1LowPassFilter.html#ab72cd8e4a3451e5dd3d892fc4fd2431f">control_toolbox::LowPassFilter::set_params</a></div><div class="ttdeci">void set_params(double sampling_frequency, double damping_frequency, double damping_intensity)</div><div class="ttdoc">Internal computation of the feedforward and feedbackward coefficients according to the LowPassFilter ...</div><div class="ttdef"><b>Definition</b> low_pass_filter.hpp:115</div></div>
