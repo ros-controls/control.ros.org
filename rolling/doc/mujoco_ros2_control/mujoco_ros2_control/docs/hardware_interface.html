@@ -209,6 +209,12 @@ Specify it in your URDF and point to a valid MJCF on launch:</p>
 <span class="cm">         camera starts in tracking mode instead of the default free camera. --&gt;</span>
 <span class="w">    </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"camera_tracked_body"</span><span class="nt">&gt;</span>base_link<span class="nt">&lt;/param&gt;</span>
 
+<span class="w">    </span><span class="cm">&lt;!-- Optional: how position PID controllers (from pids_config_file) compute their derivative term.</span>
+<span class="cm">         "derivative_on_error" (default) lets the PID controller differentiate the position error itself</span>
+<span class="cm">         from successive samples; "derivative_on_measurement" instead feeds it the negated feedback velocity</span>
+<span class="cm">         directly. Velocity PID is unaffected either way. --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"position_pid_type"</span><span class="nt">&gt;</span>derivative_on_error<span class="nt">&lt;/param&gt;</span>
+
 <span class="w">    </span><span class="cm">&lt;!-- Optional: name of a MuJoCo free joint whose odometry is published as a</span>
 <span class="cm">         nav_msgs/Odometry message. --&gt;</span>
 <span class="w">    </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"odom_free_joint_name"</span><span class="nt">&gt;</span>floating_base_joint<span class="nt">&lt;/param&gt;</span>
@@ -247,27 +253,31 @@ A ROS parameter takes precedence over the URDF value, so the URDF does not need 
 <td><p>bool</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sim_speed_factor</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">position_pid_type</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">derivative_on_error</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sim_speed_factor</span></code></p></td>
 <td><p>double</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code> (use the rate requested from the App window)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">initial_keyframe</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">initial_keyframe</span></code></p></td>
 <td><p>string</p></td>
 <td><p>empty (no keyframe)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">override_start_position_file</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">override_start_position_file</span></code></p></td>
 <td><p>string</p></td>
 <td><p>empty (not used)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">camera_tracked_body</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">camera_tracked_body</span></code></p></td>
 <td><p>string</p></td>
 <td><p>empty (default free camera)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">odom_free_joint_name</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">odom_free_joint_name</span></code></p></td>
 <td><p>string</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">floating_base_joint</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">odom_topic</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">odom_topic</span></code></p></td>
 <td><p>string</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/simulator/floating_base_state</span></code></p></td>
 </tr>
