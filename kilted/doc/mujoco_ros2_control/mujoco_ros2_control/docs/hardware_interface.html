@@ -77,6 +77,7 @@
 </ul>
 </li>
 <li class="toctree-l6"><a class="reference internal" href="#joints">Joints</a><ul>
+<li class="toctree-l7"><a class="reference internal" href="#joint-state-noise">Joint State Noise</a></li>
 <li class="toctree-l7"><a class="reference internal" href="#plugin-actuators">Plugin Actuators</a></li>
 </ul>
 </li>
@@ -390,8 +391,40 @@ integrated-velocity dynamics.</p>
 <p class="admonition-title">Note</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">torque</span></code> and <code class="docutils literal notranslate"><span class="pre">force</span></code> command/state interfaces are semantically equivalent to <code class="docutils literal notranslate"><span class="pre">effort</span></code> and map to the same underlying data in the sim.</p>
 </div>
+<section id="joint-state-noise">
+<span id="id1"></span><h3>Joint State Noise<a class="headerlink" href="#joint-state-noise" title="Link to this heading"></a></h3>
+<p>The MJCF standard has no attribute for joint-level noise, so each exported state interface takes its
+standard deviation directly as a <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> joint parameter: <code class="docutils literal notranslate"><span class="pre">position_noise_stddev</span></code>, <code class="docutils literal notranslate"><span class="pre">velocity_noise_stddev</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">effort_noise_stddev</span></code>. Each defaults to <code class="docutils literal notranslate"><span class="pre">0</span></code> (disabled) and is independent — set only the ones you need:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;joint</span><span class="w"> </span><span class="na">name=</span><span class="s">"joint1"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;command_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"position"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"position"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"velocity"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"effort"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"position_noise_stddev"</span><span class="nt">&gt;</span>0.001<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"velocity_noise_stddev"</span><span class="nt">&gt;</span>0.01<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"effort_noise_stddev"</span><span class="nt">&gt;</span>0.5<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="cm">&lt;!-- "gaussian" (default) or "uniform", shared by all three fields above --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"noise_distribution"</span><span class="nt">&gt;</span>gaussian<span class="nt">&lt;/param&gt;</span>
+<span class="nt">&lt;/joint&gt;</span>
+</pre></div>
+</div>
+<p>As with <a class="reference internal" href="#sensor-noise"><span class="std std-ref">sensor noise</span></a>, noise is applied on every <code class="docutils literal notranslate"><span class="pre">read()</span></code> using its own RNG per
+<code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> joint (seeded from <code class="docutils literal notranslate"><span class="pre">std::random_device</span></code>; there is no seed parameter), and
+<code class="docutils literal notranslate"><span class="pre">noise_distribution</span></code> chooses the shape (<code class="docutils literal notranslate"><span class="pre">uniform</span></code> draws from <code class="docutils literal notranslate"><span class="pre">[-stddev*sqrt(3),</span> <span class="pre">stddev*sqrt(3)]</span></code>, so its
+true standard deviation still matches the configured value). It only perturbs the exported
+<code class="docutils literal notranslate"><span class="pre">HW_IF_POSITION</span></code>/<code class="docutils literal notranslate"><span class="pre">HW_IF_VELOCITY</span></code>/<code class="docutils literal notranslate"><span class="pre">HW_IF_EFFORT</span></code> state read by controllers and broadcasters — MuJoCo’s own
+<code class="docutils literal notranslate"><span class="pre">qpos</span></code>/<code class="docutils literal notranslate"><span class="pre">qvel</span></code>/<code class="docutils literal notranslate"><span class="pre">qfrc_actuator</span></code> are never written to directly.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">position_noise_stddev</span></code> and <code class="docutils literal notranslate"><span class="pre">velocity_noise_stddev</span></code> affect the built-in mujoco_ros2_control position/velocity
+PIDs if they are used - the noisy values get fed into those controllers, so the resulting control value is affected
+in that case. <code class="docutils literal notranslate"><span class="pre">effort_noise_stddev</span></code> does not affect anything about the mujoco side of the simulation directly, but
+shows up on ros2_control state interfaces.</p>
+</div>
+</section>
 <section id="plugin-actuators">
-<span id="id1"></span><h3>Plugin Actuators<a class="headerlink" href="#plugin-actuators" title="Link to this heading"></a></h3>
+<span id="id2"></span><h3>Plugin Actuators<a class="headerlink" href="#plugin-actuators" title="Link to this heading"></a></h3>
 <p>Actuators driven by a <a class="reference external" href="https://mujoco.readthedocs.io/en/stable/programming/extension.html">MuJoCo actuator plugin</a> are detected automatically.
 In these instances, the plugin owns the control loop, so the hardware interface does not apply its own PIDs or infer a control mode from the actuator’s gain and bias parameters.
 Instead, whichever command interface is declared in the <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> joint is written directly to the actuator’s <code class="docutils literal notranslate"><span class="pre">ctrl</span></code> input.
@@ -529,7 +562,7 @@ deviation) to add zero-mean Gaussian noise to its readings, see <a class="refere
 </div>
 </section>
 <section id="sensor-noise">
-<span id="id2"></span><h3>Sensor Noise<a class="headerlink" href="#sensor-noise" title="Link to this heading"></a></h3>
+<span id="id3"></span><h3>Sensor Noise<a class="headerlink" href="#sensor-noise" title="Link to this heading"></a></h3>
 <p>Every MJCF sensor element used above (<code class="docutils literal notranslate"><span class="pre">force</span></code>, <code class="docutils literal notranslate"><span class="pre">torque</span></code>, <code class="docutils literal notranslate"><span class="pre">framequat</span></code>, <code class="docutils literal notranslate"><span class="pre">gyro</span></code>, <code class="docutils literal notranslate"><span class="pre">accelerometer</span></code>,
 <code class="docutils literal notranslate"><span class="pre">framepos</span></code>, <code class="docutils literal notranslate"><span class="pre">magnetometer</span></code>) accepts MuJoCo’s native <code class="docutils literal notranslate"><span class="pre">noise</span></code> attribute: the standard deviation, in the
 sensor’s native units, of the noise added to its reading. It defaults to <code class="docutils literal notranslate"><span class="pre">0</span></code> (no noise). Noise magnitude is
@@ -619,7 +652,7 @@ Refer to the <a class="reference internal" href="../../mujoco_ros2_control_plugi
 </section>
 </section>
 <section id="simulation-topics-and-services">
-<span id="id3"></span><h1>Simulation Topics and Services<a class="headerlink" href="#simulation-topics-and-services" title="Link to this heading"></a></h1>
+<span id="id4"></span><h1>Simulation Topics and Services<a class="headerlink" href="#simulation-topics-and-services" title="Link to this heading"></a></h1>
 <section id="topics">
 <h2>Topics<a class="headerlink" href="#topics" title="Link to this heading"></a></h2>
 <dl class="simple">

@@ -97,9 +97,11 @@ Collaboration diagram for mujoco_ros2_control::MuJoCoActuatorData:</div>
 <div class="dyncontent">
 <div class="center"><img src="structmujoco__ros2__control_1_1MuJoCoActuatorData__coll__graph.png" border="0" usemap="#amujoco__ros2__control_1_1MuJoCoActuatorData_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="amujoco__ros2__control_1_1MuJoCoActuatorData_coll__map" id="amujoco__ros2__control_1_1MuJoCoActuatorData_coll__map">
-<area shape="rect" title=" " alt="" coords="5,168,170,212"/>
-<area shape="rect" href="structmujoco__ros2__control_1_1InterfaceData.html" title=" " alt="" coords="9,5,166,50"/>
-<area shape="poly" title=" " alt="" coords="90,64,90,168,85,167,85,67"/>
+<area shape="rect" title=" " alt="" coords="91,168,255,212"/>
+<area shape="rect" href="structmujoco__ros2__control_1_1InterfaceData.html" title=" " alt="" coords="5,5,162,50"/>
+<area shape="poly" title=" " alt="" coords="86,63,95,104,111,142,136,167,130,167,107,145,90,106,84,68"/>
+<area shape="rect" href="structmujoco__ros2__control_1_1NoiseState.html" title=" " alt="" coords="185,5,342,50"/>
+<area shape="poly" title=" " alt="" coords="262,64,254,106,236,145,212,170,209,165,232,142,249,104,259,68"/>
 </map>
 <center><span class="legend">[<a href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
@@ -136,6 +138,14 @@ int&#160;</td><td class="memItemRight" valign="bottom"><b>mj_pos_adr</b> = -1</t
 int&#160;</td><td class="memItemRight" valign="bottom"><b>mj_vel_adr</b> = -1</td></tr>
 <tr class="memitem:a47cbce4435a47d59b546cb443b28f122" id="r_a47cbce4435a47d59b546cb443b28f122"><td class="memItemLeft" align="right" valign="top"><a id="a47cbce4435a47d59b546cb443b28f122" name="a47cbce4435a47d59b546cb443b28f122"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><b>mj_actuator_id</b> = -1</td></tr>
+<tr class="memitem:a8501bcc39b30bc2434ba1544025a1b11" id="r_a8501bcc39b30bc2434ba1544025a1b11"><td class="memItemLeft" align="right" valign="top"><a id="a8501bcc39b30bc2434ba1544025a1b11" name="a8501bcc39b30bc2434ba1544025a1b11"></a>
+double&#160;</td><td class="memItemRight" valign="bottom"><b>position_noise_stddev</b> = 0.0</td></tr>
+<tr class="memitem:a80a9aeae2473f12ff2e28c2423cc4fc2" id="r_a80a9aeae2473f12ff2e28c2423cc4fc2"><td class="memItemLeft" align="right" valign="top"><a id="a80a9aeae2473f12ff2e28c2423cc4fc2" name="a80a9aeae2473f12ff2e28c2423cc4fc2"></a>
+double&#160;</td><td class="memItemRight" valign="bottom"><b>velocity_noise_stddev</b> = 0.0</td></tr>
+<tr class="memitem:a41ca956024e9c920eaa9ded3673a5e9e" id="r_a41ca956024e9c920eaa9ded3673a5e9e"><td class="memItemLeft" align="right" valign="top"><a id="a41ca956024e9c920eaa9ded3673a5e9e" name="a41ca956024e9c920eaa9ded3673a5e9e"></a>
+double&#160;</td><td class="memItemRight" valign="bottom"><b>effort_noise_stddev</b> = 0.0</td></tr>
+<tr class="memitem:ae53df60f8cfb8d3145ba3b0233a2d8a1" id="r_ae53df60f8cfb8d3145ba3b0233a2d8a1"><td class="memItemLeft" align="right" valign="top"><a id="ae53df60f8cfb8d3145ba3b0233a2d8a1" name="ae53df60f8cfb8d3145ba3b0233a2d8a1"></a>
+<a class="el" href="structmujoco__ros2__control_1_1NoiseState.html">NoiseState</a>&#160;</td><td class="memItemRight" valign="bottom"><b>noise</b></td></tr>
 <tr class="memitem:a09c5a5953b9a578e49d72d984dfaba49" id="r_a09c5a5953b9a578e49d72d984dfaba49"><td class="memItemLeft" align="right" valign="top"><a id="a09c5a5953b9a578e49d72d984dfaba49" name="a09c5a5953b9a578e49d72d984dfaba49"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_position_control_enabled</b> { false }</td></tr>
 <tr class="memitem:a38f4952e998409834c21910c4704d693" id="r_a38f4952e998409834c21910c4704d693"><td class="memItemLeft" align="right" valign="top"><a id="a38f4952e998409834c21910c4704d693" name="a38f4952e998409834c21910c4704d693"></a>
@@ -172,6 +182,10 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>has_vel_pid</b> { fal
     <tr><td class="paramname">is_effort_control_enabled</td><td>Boolean flag indicating if effort control is enabled. </td></tr>
     <tr><td class="paramname">has_pos_pid</td><td>Boolean flag indicating if a position PID controller is configured. </td></tr>
     <tr><td class="paramname">has_vel_pid</td><td>Boolean flag indicating if a velocity PID controller is configured. </td></tr>
+    <tr><td class="paramname">position_noise_stddev</td><td>Standard deviation of zero-mean noise added to the exported position state. </td></tr>
+    <tr><td class="paramname">velocity_noise_stddev</td><td>Standard deviation of zero-mean noise added to the exported velocity state. </td></tr>
+    <tr><td class="paramname">effort_noise_stddev</td><td>Standard deviation of zero-mean noise added to the exported effort state. </td></tr>
+    <tr><td class="paramname">noise</td><td>Shape and RNG shared by all three noise fields above. </td></tr>
   </table>
   </dd>
 </dl>
