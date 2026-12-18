@@ -24,5 +24,6 @@ var searchData=
   ['gripperactioncontroller_21',['GripperActionController',['../classgripper__action__controller_1_1GripperActionController.html',1,'gripper_action_controller::GripperActionController&lt; HardwareInterface &gt;'],['../classparallel__gripper__action__controller_1_1GripperActionController.html',1,'parallel_gripper_action_controller::GripperActionController']]],
   ['gripperactioncontroller_3c_20hardware_5finterface_3a_3ahw_5fif_5feffort_20_3e_22',['GripperActionController&lt; hardware_interface::HW_IF_EFFORT &gt;',['../classgripper__action__controller_1_1GripperActionController.html',1,'gripper_action_controller']]],
   ['gripperactioncontroller_3c_20hardware_5finterface_3a_3ahw_5fif_5fposition_20_3e_23',['GripperActionController&lt; hardware_interface::HW_IF_POSITION &gt;',['../classgripper__action__controller_1_1GripperActionController.html',1,'gripper_action_controller']]],
-  ['gzresourcemanager_24',['GZResourceManager',['../classgz__ros2__control_1_1GZResourceManager.html',1,'gz_ros2_control']]]
+  ['gzresourcemanager_24',['GZResourceManager',['../classgz__ros2__control_1_1GZResourceManager.html',1,'gz_ros2_control']]],
+  ['gzsystemloaderholder_25',['GZSystemLoaderHolder',['../structgz__ros2__control_1_1GZSystemLoaderHolder.html',1,'gz_ros2_control']]]
 ];

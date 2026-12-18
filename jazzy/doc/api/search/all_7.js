@@ -145,5 +145,7 @@ var searchData=
   ['gripperactioncontroller_3c_20hardware_5finterface_3a_3ahw_5fif_5feffort_20_3e_142',['GripperActionController&lt; hardware_interface::HW_IF_EFFORT &gt;',['../classgripper__action__controller_1_1GripperActionController.html',1,'gripper_action_controller']]],
   ['gripperactioncontroller_3c_20hardware_5finterface_3a_3ahw_5fif_5fposition_20_3e_143',['GripperActionController&lt; hardware_interface::HW_IF_POSITION &gt;',['../classgripper__action__controller_1_1GripperActionController.html',1,'gripper_action_controller']]],
   ['group_144',['group',['../structhardware__interface_1_1HardwareComponentInfo.html#a4cf36a1188216aeebdd5723b1832d7fe',1,'hardware_interface::HardwareComponentInfo::group'],['../structhardware__interface_1_1HardwareInfo.html#a6b88e56e222f5dacb9b343fe1d0802a2',1,'hardware_interface::HardwareInfo::group']]],
-  ['gzresourcemanager_145',['GZResourceManager',['../classgz__ros2__control_1_1GZResourceManager.html',1,'gz_ros2_control']]]
+  ['gz_5fsystem_5floader_5f_145',['gz_system_loader_',['../structgz__ros2__control_1_1GZSystemLoaderHolder.html#a3c8654b20c6354f9ff7315f590fb5b34',1,'gz_ros2_control::GZSystemLoaderHolder']]],
+  ['gzresourcemanager_146',['GZResourceManager',['../classgz__ros2__control_1_1GZResourceManager.html',1,'gz_ros2_control']]],
+  ['gzsystemloaderholder_147',['GZSystemLoaderHolder',['../structgz__ros2__control_1_1GZSystemLoaderHolder.html',1,'gz_ros2_control']]]
 ];

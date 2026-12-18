@@ -135,5 +135,7 @@ var searchData=
   ['gravitycompensation_132',['GravityCompensation',['../classcontrol__filters_1_1GravityCompensation.html',1,'control_filters::GravityCompensation&lt; T &gt;'],['../classcontrol__filters_1_1GravityCompensation.html#adb36ad03b0797052de2deb4b86cbe392',1,'control_filters::GravityCompensation::GravityCompensation()']]],
   ['gripperactioncontroller_133',['GripperActionController',['../classparallel__gripper__action__controller_1_1GripperActionController.html',1,'parallel_gripper_action_controller']]],
   ['group_134',['group',['../structhardware__interface_1_1HardwareComponentInfo.html#a4cf36a1188216aeebdd5723b1832d7fe',1,'hardware_interface::HardwareComponentInfo::group'],['../structhardware__interface_1_1HardwareInfo.html#a6b88e56e222f5dacb9b343fe1d0802a2',1,'hardware_interface::HardwareInfo::group']]],
-  ['gzresourcemanager_135',['GZResourceManager',['../classgz__ros2__control_1_1GZResourceManager.html',1,'gz_ros2_control::GZResourceManager'],['../classgz__ros2__control_1_1GZResourceManager.html#afdb64000ba16d34a4f586232dd18084c',1,'gz_ros2_control::GZResourceManager::GZResourceManager()']]]
+  ['gz_5fsystem_5floader_5f_135',['gz_system_loader_',['../structgz__ros2__control_1_1GZSystemLoaderHolder.html#aed44433a71528dafee3fdc242c866a6a',1,'gz_ros2_control::GZSystemLoaderHolder']]],
+  ['gzresourcemanager_136',['GZResourceManager',['../classgz__ros2__control_1_1GZResourceManager.html',1,'gz_ros2_control::GZResourceManager'],['../classgz__ros2__control_1_1GZResourceManager.html#afdb64000ba16d34a4f586232dd18084c',1,'gz_ros2_control::GZResourceManager::GZResourceManager()']]],
+  ['gzsystemloaderholder_137',['GZSystemLoaderHolder',['../structgz__ros2__control_1_1GZSystemLoaderHolder.html',1,'gz_ros2_control']]]
 ];

@@ -22,5 +22,6 @@ var searchData=
   ['gpssensorbroadcaster_19',['GPSSensorBroadcaster',['../classgps__sensor__broadcaster_1_1GPSSensorBroadcaster.html',1,'gps_sensor_broadcaster']]],
   ['gravitycompensation_20',['GravityCompensation',['../classcontrol__filters_1_1GravityCompensation.html',1,'control_filters']]],
   ['gripperactioncontroller_21',['GripperActionController',['../classparallel__gripper__action__controller_1_1GripperActionController.html',1,'parallel_gripper_action_controller']]],
-  ['gzresourcemanager_22',['GZResourceManager',['../classgz__ros2__control_1_1GZResourceManager.html',1,'gz_ros2_control']]]
+  ['gzresourcemanager_22',['GZResourceManager',['../classgz__ros2__control_1_1GZResourceManager.html',1,'gz_ros2_control']]],
+  ['gzsystemloaderholder_23',['GZSystemLoaderHolder',['../structgz__ros2__control_1_1GZSystemLoaderHolder.html',1,'gz_ros2_control']]]
 ];

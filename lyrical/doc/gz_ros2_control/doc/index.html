@@ -89,6 +89,7 @@
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="#notes-on-the-command-interface">Notes on the command interface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#notes-on-the-controller-update-rate">Notes on the controller update rate</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../mujoco_ros2_control/doc/index.html">MuJoCo</a></li>
@@ -332,14 +333,14 @@ stability bounds on this value.</p></li>
 <span class="w">    </span><span class="nt">position_proportional_gain</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span>
 </pre></div>
 </div>
-<p>Additionally, one can specify a namespace and remapping rules, which will be forwarded to the controller_manager and loaded controllers. Add the following <code class="docutils literal notranslate"><span class="pre">&lt;ros&gt;</span></code> section:</p>
+<p>Additionally, one can specify a namespace and remapping rules, which will be forwarded to the controller_manager, the hardware component nodes and loaded controllers. Add the following <code class="docutils literal notranslate"><span class="pre">&lt;ros&gt;</span></code> section:</p>
 <div class="sphinx-tabs docutils container">
 <div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-1-VVJERg==" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-1-VVJERg==" name="VVJERg==" role="tab" tabindex="0">URDF</button><button aria-controls="panel-1-U0RG" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-U0RG" name="U0RG" role="tab" tabindex="-1">SDF</button></div><div aria-labelledby="tab-1-VVJERg==" class="sphinx-tabs-panel group-tab" id="panel-1-VVJERg==" name="VVJERg==" role="tabpanel" tabindex="0"><div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;gazebo&gt;</span>
 <span class="w">  </span><span class="nt">&lt;plugin</span><span class="w"> </span><span class="na">filename=</span><span class="s">"libgz_ros2_control-system.so"</span><span class="w"> </span><span class="na">name=</span><span class="s">"gz_ros2_control::GazeboSimROS2ControlPlugin"</span><span class="nt">&gt;</span>
 <span class="w">    </span>...
 <span class="w">    </span><span class="nt">&lt;ros&gt;</span>
 <span class="w">      </span><span class="nt">&lt;namespace&gt;</span>my_namespace<span class="nt">&lt;/namespace&gt;</span>
-<span class="w">      </span><span class="nt">&lt;remapping&gt;</span>/robot_description:=/robot_description_full<span class="nt">&lt;/remapping&gt;</span>
+<span class="w">      </span><span class="nt">&lt;remapping&gt;</span>robot_description:=/robot_description_full<span class="nt">&lt;/remapping&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/ros&gt;</span>
 <span class="w">  </span><span class="nt">&lt;/plugin&gt;</span>
 <span class="nt">&lt;/gazebo&gt;</span>
@@ -349,7 +350,7 @@ stability bounds on this value.</p></li>
 <span class="w">  </span>...
 <span class="w">  </span><span class="nt">&lt;ros&gt;</span>
 <span class="w">    </span><span class="nt">&lt;namespace&gt;</span>my_namespace<span class="nt">&lt;/namespace&gt;</span>
-<span class="w">    </span><span class="nt">&lt;remapping&gt;</span>/robot_description:=/robot_description_full<span class="nt">&lt;/remapping&gt;</span>
+<span class="w">    </span><span class="nt">&lt;remapping&gt;</span>robot_description:=/robot_description_full<span class="nt">&lt;/remapping&gt;</span>
 <span class="w">  </span><span class="nt">&lt;/ros&gt;</span>
 <span class="nt">&lt;/plugin&gt;</span>
 </pre></div>
@@ -547,6 +548,40 @@ For those who are designing control systems: This means that the response of the
 The system’s time constant is <code class="docutils literal notranslate"><span class="pre">T</span> <span class="pre">=</span> <span class="pre">1</span> <span class="pre">/</span> <span class="pre">(position_proportional_gain</span> <span class="pre">*</span> <span class="pre">controller_manager_update_rate)</span></code>.
 In theory, <code class="docutils literal notranslate"><span class="pre">position_proportional_gain</span></code> cannot be greater than 2 to maintain system stability, and cannot be greater than 1 to avoid oscillations.</p></li>
 </ul>
+</section>
+<section id="notes-on-the-controller-update-rate">
+<h2>Notes on the controller update rate<a class="headerlink" href="#notes-on-the-controller-update-rate" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">gz_ros2_control</span></code> reads state and updates the <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> on the first Gazebo physics
+step at which at least one controller period (<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">update_rate</span></code>) has elapsed since the previous
+update.</p>
+<p>For the controllers to run at the configured <code class="docutils literal notranslate"><span class="pre">update_rate</span></code>:</p>
+<ul class="simple">
+<li><p>The physics step size (<code class="docutils literal notranslate"><span class="pre">&lt;max_step_size&gt;</span></code> in the world’s <code class="docutils literal notranslate"><span class="pre">&lt;physics&gt;</span></code> tag) must be less than or
+equal to the controller update period.</p></li>
+<li><p>The controller period should be an <strong>integer multiple</strong> of <code class="docutils literal notranslate"><span class="pre">&lt;max_step_size&gt;</span></code> (equivalently, the
+physics update frequency <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">max_step_size</span></code> should be an integer multiple of <code class="docutils literal notranslate"><span class="pre">update_rate</span></code>).</p></li>
+</ul>
+<p>If the controller period is not an integer multiple of the physics step, every update waits until
+the next physics step, rounding the effective period up to
+<code class="docutils literal notranslate"><span class="pre">ceil(control_period</span> <span class="pre">/</span> <span class="pre">max_step_size)</span> <span class="pre">*</span> <span class="pre">max_step_size</span></code> and lowering the actual loop rate. For
+example, with <code class="docutils literal notranslate"><span class="pre">update_rate:</span> <span class="pre">750</span></code> (period <code class="docutils literal notranslate"><span class="pre">1.333333</span> <span class="pre">ms</span></code>) and Gazebo’s default
+<code class="docutils literal notranslate"><span class="pre">&lt;max_step_size&gt;0.001&lt;/max_step_size&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">ms</span></code>), the plugin updates every 2 steps
+(<code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">ms</span></code>), yielding an effective rate of <strong>500 Hz</strong> instead of 750 Hz.</p>
+<p>To match a non-divisor controller rate such as <code class="docutils literal notranslate"><span class="pre">750</span> <span class="pre">Hz</span></code>, configure a smaller world physics step
+in your world SDF whose reciprocal is a multiple of <code class="docutils literal notranslate"><span class="pre">update_rate</span></code> (e.g., <code class="docutils literal notranslate"><span class="pre">1500</span> <span class="pre">Hz</span></code>):</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;physics</span><span class="w"> </span><span class="na">name=</span><span class="s">"1500hz"</span><span class="w"> </span><span class="na">type=</span><span class="s">"ignored"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;max_step_size&gt;</span>0.000666667<span class="nt">&lt;/max_step_size&gt;</span>
+<span class="w">  </span><span class="nt">&lt;real_time_factor&gt;</span>1.0<span class="nt">&lt;/real_time_factor&gt;</span>
+<span class="nt">&lt;/physics&gt;</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Because Gazebo and <code class="docutils literal notranslate"><span class="pre">rclcpp</span></code> store durations in integer nanoseconds, avoid truncating repeating
+decimal step sizes: for <code class="docutils literal notranslate"><span class="pre">750</span> <span class="pre">Hz</span></code> (<code class="docutils literal notranslate"><span class="pre">1,333,333</span> <span class="pre">ns</span></code>), <code class="docutils literal notranslate"><span class="pre">0.000666667</span></code> (<code class="docutils literal notranslate"><span class="pre">666,667</span> <span class="pre">ns</span></code>) triggers
+updates every 2 steps (<code class="docutils literal notranslate"><span class="pre">~750</span> <span class="pre">Hz</span></code>), whereas <code class="docutils literal notranslate"><span class="pre">0.000666</span></code> or <code class="docutils literal notranslate"><span class="pre">0.000666666</span></code> falls short at 2
+steps and drops to 3 steps (<code class="docutils literal notranslate"><span class="pre">500</span> <span class="pre">Hz</span></code>).</p>
+</div>
 </section>
 </section>
 
