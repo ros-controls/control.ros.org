@@ -971,6 +971,9 @@ This occurs whether the Nodes are siblings or exist in a hierarchy.</p>
 <span class="go">  --configure           Configures the given components.</span>
 </pre></div>
 </div>
+<p>After processing all requested components, the spawner exits with code 0 if every component reached the requested state.
+Missing components and failed transitions produce a nonzero exit code, including when the service
+reports success but returns a different state. The remaining components are still attempted.</p>
 </section>
 <section id="color-output-handling">
 <h3>Color Output Handling<a class="headerlink" href="#color-output-handling" title="Link to this heading"></a></h3>

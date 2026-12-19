@@ -74,7 +74,15 @@
 <li class="toctree-l4"><a class="reference internal" href="#guidelines">Guidelines</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#other-classes-and-helper-methods">Other classes and helper methods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#other-classes-and-helper-methods">Other classes and helper methods</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#async-scheduling-policies">Async Scheduling Policies</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#synchronized">SYNCHRONIZED</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#detached">DETACHED</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#self-paced">SELF_PACED</a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -110,7 +118,7 @@
       <li class="breadcrumb-item active">realtime_tools</li>
       <li class="wy-breadcrumbs-aside">
               <!-- User defined GitHub URL -->
-              <a href="https://github.com/ros-controls/realtime_tools/blob/jazzy/doc/index.rst" class="fa fa-github"> Edit on GitHub</a>
+              <a href="https://github.com/ros-controls/realtime_tools/blob/jazzy/realtime_tools/doc/userdoc.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
   </ul>
   <hr/>
@@ -231,7 +239,39 @@
 </section>
 <section id="other-classes-and-helper-methods">
 <h2>Other classes and helper methods<a class="headerlink" href="#other-classes-and-helper-methods" title="Link to this heading"></a></h2>
-<p>Tba.</p>
+<section id="async-scheduling-policies">
+<h3>Async Scheduling Policies<a class="headerlink" href="#async-scheduling-policies" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">realtime_tools</span></code> allows hardware interfaces to be run in a thread separate from the main <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> thread.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">AsyncFunctionHandler</span></code> supports three distinct scheduling policies as to how the asynchronous worker thread executes its callback.</p>
+<section id="synchronized">
+<span id="scheduling-policies"></span><h4>SYNCHRONIZED<a class="headerlink" href="#synchronized" title="Link to this heading"></a></h4>
+<p>In <code class="docutils literal notranslate"><span class="pre">SYNCHRONIZED</span></code> mode, the async worker thread does not govern its own timing. Instead, it waits on a condition variable and is explicitly triggered by the main thread.</p>
+<p>Used when the asynchronous task must run in lockstep with the main control loop, but needs to be offloaded to a separate thread to prevent blocking the real-time path. Used with slow hardware interfaces doing heavy processing.</p>
+<ul class="simple">
+<li><p><strong>Scheduling Control:</strong> <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> main thread.</p></li>
+<li><p><strong>Sleep Mechanism:</strong> Waits on a <code class="docutils literal notranslate"><span class="pre">condition_variable</span></code> from the main thread.</p></li>
+</ul>
+</section>
+<section id="detached">
+<h4>DETACHED<a class="headerlink" href="#detached" title="Link to this heading"></a></h4>
+<p>In <code class="docutils literal notranslate"><span class="pre">DETACHED</span></code> mode, the async worker thread runs completely independently of the main <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> thread clock. It acts similarly to a standalone ROS 2 node, maintaining its own execution cycle based on a target <code class="docutils literal notranslate"><span class="pre">exec_rate</span></code>.</p>
+<p>Hardware interfaces that need to poll or update at a fixed, independent frequency.</p>
+<ul class="simple">
+<li><p><strong>Scheduling Control:</strong> Internal software clock.</p></li>
+<li><p><strong>Sleep Mechanism:</strong> Calculates the elapsed time and explicitly calls <code class="docutils literal notranslate"><span class="pre">std::this_thread::sleep_until()</span></code>, same as <code class="docutils literal notranslate"><span class="pre">ros2_control_node</span></code> executable.</p></li>
+</ul>
+</section>
+<section id="self-paced">
+<h4>SELF_PACED<a class="headerlink" href="#self-paced" title="Link to this heading"></a></h4>
+<p>In <code class="docutils literal notranslate"><span class="pre">SELF_PACED</span></code> mode, the async worker thread runs independently of the main thread and normally relies on the callback (for example, a blocking <code class="docutils literal notranslate"><span class="pre">read()</span></code>) to pace execution. If the callback returns in less than 10% of the <code class="docutils literal notranslate"><span class="pre">exec_rate</span></code> period, the handler sleeps for 100 us to prevent CPU burning, with a warning.</p>
+<p>Used when hardware interfaces must synchronize directly with an external hardware clock. Avoids drift between control loops of manipulator controllers and <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> thread. This requires the hardware interface to wait on a heartbeat/sync signal from hardware that a new control cycle can start.</p>
+<p>Note that while the hardware interface is synchronized to the external hardware, controllers might still experience drift, as their <code class="docutils literal notranslate"><span class="pre">update()</span></code> is still called in the main <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> thread.</p>
+<ul class="simple">
+<li><p><strong>Scheduling Control:</strong> Blocking in hardware interface <code class="docutils literal notranslate"><span class="pre">read()</span></code> function.</p></li>
+<li><p><strong>Sleep Mechanism:</strong> None. Relies on a blocking hardware <code class="docutils literal notranslate"><span class="pre">read()</span></code> to pace the thread. The handler sleeps for 100 us only if the callback returns in less than 10% of the <code class="docutils literal notranslate"><span class="pre">exec_rate</span></code> period to prevent CPU burning.</p></li>
+</ul>
+</section>
+</section>
 </section>
 </section>
 
