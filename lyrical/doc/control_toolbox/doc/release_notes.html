@@ -67,6 +67,7 @@
 <li class="toctree-l2 current"><a class="current reference internal" href="#">control_toolbox</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#pid-pidros">Pid/PidROS</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#filters">Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sinesweep">SineSweep</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../realtime_tools/doc/release_notes.html">realtime_tools</a></li>
@@ -126,6 +127,12 @@
 <ul class="simple">
 <li><p>Added a templated <code class="docutils literal notranslate"><span class="pre">control_toolbox::ExponentialFilter</span></code> class, which is now used by <code class="docutils literal notranslate"><span class="pre">control_filters::ExponentialFilter</span></code>. <code class="docutils literal notranslate"><span class="pre">filters::exponentialSmoothing()</span></code> is now a template, too. (<a class="reference external" href="https://github.com/ros-controls/control_toolbox/pull/493">#493</a>).</p></li>
 <li><p>Added a <code class="docutils literal notranslate"><span class="pre">LowPassFilter::configure(initial_state)</span></code> overload to start the filter from a given state instead of from the first input. (<a class="reference external" href="https://github.com/ros-controls/control_toolbox/pull/657">#657</a>).</p></li>
+</ul>
+</section>
+<section id="sinesweep">
+<h2>SineSweep<a class="headerlink" href="#sinesweep" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">SineSweep::init()</span></code> returns <code class="docutils literal notranslate"><span class="pre">false</span></code> for non-finite parameters, a non-positive start frequency, a start frequency that is not below the end frequency and a non-positive duration instead of silently producing a NaN command.</p></li>
 </ul>
 </section>
 </section>
