@@ -338,6 +338,7 @@ There are two special values for tolerances:
 </pre></div>
 </div>
 <p>When no tolerances are specified, the defaults given in the parameter interface are used (see <a class="reference internal" href="parameters.html#parameters"><span class="std std-ref">Details about parameters</span></a>).
+Velocity path and goal tolerances (including <code class="docutils literal notranslate"><span class="pre">constraints.stopped_velocity_tolerance</span></code>) are enforced whenever a <code class="docutils literal notranslate"><span class="pre">velocity</span></code> state interface is present, regardless of the configured command interfaces.
 If tolerances are violated during trajectory execution, the action goal is aborted, the client is notified, and the current position is held.</p>
 <p>The action server returns success to the client and continues with the last commanded point after the target is reached within the specified tolerances.</p>
 </section>

@@ -101,7 +101,7 @@ General discussions
 
 ======================================================================
 
-Built on 2026-12-21 at 05:40 GMT
+Built on 2026-12-22 at 05:41 GMT
 
 
 
@@ -20672,6 +20672,28 @@ joint_trajectory_controller
   segment or hold command. The deceleration ramp ignores speed
   scaling. (#2587)
 
+* Velocity tracking error is now computed in
+  "compute_error_for_joint()" whenever a "velocity" state interface is
+  present, regardless of the configured command interfaces. As a
+  result, velocity path tolerances, goal tolerances (including
+  "constraints.stopped_velocity_tolerance"), action feedback, and
+  "~/controller_state" error velocities are now enforced and published
+  for setups without velocity or effort command interfaces (such as
+  position-only command interfaces with velocity state feedback).
+  Existing setups with noisy or lagging velocity feedback may need to
+  adjust "constraints.stopped_velocity_tolerance" or set it to "0.0"
+  to disable it. (#2849)
+
+* The look-ahead sample at "traj_time_ + update_period_" now uses
+  separate segment iterators instead of overwriting
+  "start_segment_itr" and "end_segment_itr" from the "traj_time_"
+  sample. As a result, "before_last_point" is now evaluated at
+  "traj_time_" rather than one cycle early: path tolerances remain
+  active on the final cycle before the last waypoint, and goal
+  tolerance checks (and goal success) begin once "traj_time_" reaches
+  the final point instead of one control cycle early across all
+  interface configurations. (#2849)
+
 
 pid_controller
 ==============
@@ -22270,8 +22292,10 @@ constraints
    stopping behavior (see Decelerate on cancel).
 
 constraints.stopped_velocity_tolerance (double)
-   Velocity tolerance for at the end of the trajectory that indicates
-   that controlled system is stopped.
+   Velocity tolerance at the end of the trajectory that indicates that
+   the controlled system is stopped. Enforced whenever a velocity
+   state interface is present, regardless of the configured command
+   interfaces. Set to 0.0 to disable.
 
    Default:  0.01
 
@@ -23201,7 +23225,10 @@ JointTolerance message:
            allowed to move without restriction.
 
 When no tolerances are specified, the defaults given in the parameter
-interface are used (see Details about parameters). If tolerances are
+interface are used (see Details about parameters). Velocity path and
+goal tolerances (including "constraints.stopped_velocity_tolerance")
+are enforced whenever a "velocity" state interface is present,
+regardless of the configured command interfaces. If tolerances are
 violated during trajectory execution, the action goal is aborted, the
 client is notified, and the current position is held.
 

@@ -283,7 +283,7 @@
 </dd>
 <dt>constraints</dt><dd><p>Default values for tolerances if no explicit values are set in the <code class="docutils literal notranslate"><span class="pre">JointTrajectory</span></code> message. Also contains the <code class="docutils literal notranslate"><span class="pre">decelerate_on_cancel</span></code> option and per-joint <code class="docutils literal notranslate"><span class="pre">max_deceleration_on_cancel</span></code> values for smooth stopping behavior (see <a class="reference internal" href="decelerate_on_cancel.html#joint-trajectory-controller-decelerate-on-cancel"><span class="std std-ref">Decelerate on cancel</span></a>).</p>
 </dd>
-<dt>constraints.stopped_velocity_tolerance (double)</dt><dd><p>Velocity tolerance for at the end of the trajectory that indicates that controlled system is stopped.</p>
+<dt>constraints.stopped_velocity_tolerance (double)</dt><dd><p>Velocity tolerance at the end of the trajectory that indicates that the controlled system is stopped. Enforced whenever a velocity state interface is present, regardless of the configured command interfaces. Set to 0.0 to disable.</p>
 <p>Default:  0.01</p>
 </dd>
 <dt>constraints.goal_time (double)</dt><dd><p>Time tolerance for achieving trajectory goal before or after commanded time. Positive values set a finite grace period in seconds. If set to a negative value, the controller will wait a potentially infinite amount of time. If set to zero, no grace period is allowed, the goal must be reached on time.</p>
