@@ -101,7 +101,7 @@ General discussions
 
 ======================================================================
 
-Built on 2026-12-24 at 05:38 GMT
+Built on 2026-12-25 at 05:37 GMT
 
 
 
@@ -10215,6 +10215,21 @@ hardware_interface
   version. Code that visits the variant with an overload for each
   alternative needs overloads for the two new types.
 
+* "hardware_interface" no longer has an "exec_depend" on
+  "sdformat_urdf" (#3820). Both "hardware_interface" and
+  "robot_state_publisher" parse robot descriptions with an "<sdf>"
+  root element through the "urdf_parser_plugin" that "sdformat_urdf"
+  provides. "gz_ros2_control" depends on it, so Gazebo users are not
+  affected. If you use an SDF robot description without
+  "gz_ros2_control", for example on real hardware, add
+  "<exec_depend>sdformat_urdf</exec_depend>" to the "package.xml" of
+  your description or bringup package, or
+  "<test_depend>sdformat_urdf</test_depend>" if only your tests parse
+  SDF. Without it, "robot_state_publisher" fails with "Unable to
+  initialize urdf::model from robot description" and
+  "hardware_interface" with "Failed to parse URDF file: the robot
+  description has an <sdf> root element ...".
+
 
 
 ==================================================
@@ -10417,6 +10432,12 @@ hardware_interface
   instead of being repeated on every cycle while the async thread is
   busy or stalled (e.g. with the "detached" scheduling policy).
   (#3749)
+
+* "sdformat_urdf" is now a test dependency instead of a runtime
+  dependency, so installs of "hardware_interface" no longer pull in
+  SDFormat and the Gazebo libraries. If an SDF robot description fails
+  to parse, the error now points to "sdformat_urdf". See the migration
+  guide if you use SDF descriptions without "gz_ros2_control". (#3820)
 
 
 joint_limits
