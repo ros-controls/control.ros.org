@@ -225,6 +225,10 @@ std::shared_ptr&lt; const rclcpp_lifecycle::LifecycleNode &gt;&#160;</td><td cla
 <tr class="memdesc:a67b21b29b0678f3cbec32cb563d67099"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the lifecycle id of the controller node that is cached internally to avoid calls to <a class="el" href="#a77ddb578597111c2d28e9351063c1c22" title="Get the current lifecycle state of the controller node.">get_lifecycle_state()</a> in the real-time control loop.  <br /></td></tr>
 <tr class="memitem:a312f99066d6c15f47b195cda4624ba78" id="r_a312f99066d6c15f47b195cda4624ba78"><td class="memItemLeft" align="right" valign="top"><a id="a312f99066d6c15f47b195cda4624ba78" name="a312f99066d6c15f47b195cda4624ba78"></a>
 unsigned int&#160;</td><td class="memItemRight" valign="bottom"><b>get_update_rate</b> () const</td></tr>
+<tr class="memitem:acfdf5d9bccdf255272a2a3c161e80414" id="r_acfdf5d9bccdf255272a2a3c161e80414"><td class="memItemLeft" align="right" valign="top">const std::unordered_map&lt; std::string, std::string &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acfdf5d9bccdf255272a2a3c161e80414">get_command_interfaces_remap</a> () const</td></tr>
+<tr class="memdesc:acfdf5d9bccdf255272a2a3c161e80414"><td class="mdescLeft">&#160;</td><td class="mdescRight">Command interface remapping parsed from the <span class="tt">remap.command_interfaces</span> parameter.  <br /></td></tr>
+<tr class="memitem:ad7ecc6728e8210daf7dc66c28f7fa5cd" id="r_ad7ecc6728e8210daf7dc66c28f7fa5cd"><td class="memItemLeft" align="right" valign="top">const std::unordered_map&lt; std::string, std::string &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad7ecc6728e8210daf7dc66c28f7fa5cd">get_state_interfaces_remap</a> () const</td></tr>
+<tr class="memdesc:ad7ecc6728e8210daf7dc66c28f7fa5cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">State interface remapping parsed from the <span class="tt">remap.state_interfaces</span> parameter.  <br /></td></tr>
 <tr class="memitem:aaf5ff957b5032efd5c13e0b209491399" id="r_aaf5ff957b5032efd5c13e0b209491399"><td class="memItemLeft" align="right" valign="top"><a id="aaf5ff957b5032efd5c13e0b209491399" name="aaf5ff957b5032efd5c13e0b209491399"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_async</b> () const</td></tr>
 <tr class="memitem:abcf2ca1f97be0b2ec3a2b6f34c77ea9b" id="r_abcf2ca1f97be0b2ec3a2b6f34c77ea9b"><td class="memItemLeft" align="right" valign="top"><a id="abcf2ca1f97be0b2ec3a2b6f34c77ea9b" name="abcf2ca1f97be0b2ec3a2b6f34c77ea9b"></a>
@@ -510,6 +514,27 @@ template&lt;typename ParameterT&gt; </div>
 
 </div>
 </div>
+<a id="acfdf5d9bccdf255272a2a3c161e80414" name="acfdf5d9bccdf255272a2a3c161e80414"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acfdf5d9bccdf255272a2a3c161e80414">&#9670;&#160;</a></span>get_command_interfaces_remap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::unordered_map&lt; std::string, std::string &gt; &amp; controller_interface::ControllerInterfaceBase::get_command_interfaces_remap </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Command interface remapping parsed from the <span class="tt">remap.command_interfaces</span> parameter. </p>
+<p>Each parameter entry has the form <span class="tt">"&lt;requested&gt;:=&lt;target&gt;"</span>. The controller manager claims <span class="tt">&lt;target&gt;</span> instead of <span class="tt">&lt;requested&gt;</span>, and the loan still reports <span class="tt">&lt;requested&gt;</span>, so the controller is unaware of the remapping. Parsed on configure.</p>
+<dl class="section return"><dt>Returns</dt><dd>map from requested interface name to the interface name that is claimed. </dd></dl>
+
+</div>
+</div>
 <a id="a67b21b29b0678f3cbec32cb563d67099" name="a67b21b29b0678f3cbec32cb563d67099"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a67b21b29b0678f3cbec32cb563d67099">&#9670;&#160;</a></span>get_lifecycle_id()</h2>
 
@@ -551,6 +576,26 @@ template&lt;typename ParameterT&gt; </div>
 <dd>
 This method needs to be real-time safe and thread-safe to be called in the control loop.</dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>lifecycle state of the controller node. </dd></dl>
+
+</div>
+</div>
+<a id="ad7ecc6728e8210daf7dc66c28f7fa5cd" name="ad7ecc6728e8210daf7dc66c28f7fa5cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7ecc6728e8210daf7dc66c28f7fa5cd">&#9670;&#160;</a></span>get_state_interfaces_remap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::unordered_map&lt; std::string, std::string &gt; &amp; controller_interface::ControllerInterfaceBase::get_state_interfaces_remap </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>State interface remapping parsed from the <span class="tt">remap.state_interfaces</span> parameter. </p>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#acfdf5d9bccdf255272a2a3c161e80414" title="Command interface remapping parsed from the remap.command_interfaces parameter.">get_command_interfaces_remap()</a> </dd></dl>
 
 </div>
 </div>

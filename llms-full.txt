@@ -101,7 +101,7 @@ General discussions
 
 ======================================================================
 
-Built on 2026-12-25 at 05:37 GMT
+Built on 2026-12-26 at 05:35 GMT
 
 
 
@@ -3429,9 +3429,14 @@ is listed in a "<transmission>" and also has an MJCF actuator driving
 a joint of the same name, the transmission is applied to both commands
 and states. For example, a "SimpleTransmission" with
 "mechanical_reduction" 2.0 drives the actuator to twice the joint
-command and reports half the actuator position as the joint state. The
-system supports different joint control modes based on the actuator
-type and available command interfaces.
+command and reports half the actuator position as the joint state. A
+transmission actuator marked "read_only="true"" is one the
+transmission only reads, for instance a coupling input commanded
+through another transmission. Claiming the transmission's joints does
+not change the control mode of a read-only actuator (requires a
+"ros2_control" version with "ActuatorInfo::read_only", not available
+on Humble). The system supports different joint control modes based on
+the actuator type and available command interfaces.
 
 MuJoCo's PD-level "ctrl" input is used for direct position, velocity,
 or effort control. For velocity, motor, or custom actuators, a
@@ -7737,6 +7742,21 @@ type (string)
 
    Default:  ""
 
+remap.command_interfaces (string_array)
+   Command interfaces the controller manager claims in place of the
+   ones the controller requests, as entries
+   "<requested>:=<prefix>/<interface>", e.g.
+   "joint1/effort:=joint1/torque". Malformed entries or a requested
+   interface listed more than once make the configure transition fail.
+   Read during the configure transition.
+
+   Default:  {}
+
+remap.state_interfaces (string_array)
+   Same as "remap.command_interfaces", for state interfaces.
+
+   Default:  {}
+
 Additional thread parameters can be set under the "async_parameters"
 namespace:
 
@@ -8458,9 +8478,9 @@ Controller Parameters
 
 The following parameters are declared by "controller_interface" on the
 node of every controller, independent of whether it runs synchronously
-or asynchronously. "update_rate" and "is_async" are read during the
-configure transition; "type" is declared read-only for documentation
-and validation of the parameter file only.
+or asynchronously. "update_rate", "is_async" and "remap.*" are read
+during the configure transition; "type" is declared read-only for
+documentation and validation of the parameter file only.
 
 update_rate (int)
    The rate in Hz at which the controller's "update()" is triggered.
@@ -8494,6 +8514,56 @@ type (string)
    Read only: True
 
    Default:  ""
+
+remap.command_interfaces (string_array)
+   Command interfaces the controller manager claims in place of the
+   ones the controller requests, as entries
+   "<requested>:=<prefix>/<interface>", e.g.
+   "joint1/effort:=joint1/torque". Malformed entries or a requested
+   interface listed more than once make the configure transition fail.
+   Read during the configure transition.
+
+   Default:  {}
+
+remap.state_interfaces (string_array)
+   Same as "remap.command_interfaces", for state interfaces.
+
+   Default:  {}
+
+
+Remapping Controller Interfaces
+===============================
+
+A controller can claim a different interface than the one it requests,
+without any change in the controller. For example, a controller that
+commands "joint1/effort" can drive hardware that exports
+"joint1/torque". Set the "remap.command_interfaces" and
+"remap.state_interfaces" controller parameters in the controller's
+namespace; they are read when the controller is configured.
+
+   effort_controller:
+     ros__parameters:
+       joints: ["joint1"]
+       remap:
+         command_interfaces: ["joint1/effort:=joint1/torque"]
+         state_interfaces: ["joint1/effort:=joint1/torque"]
+
+The loaned interfaces report the requested name from "get_name()",
+"get_prefix_name()" and "get_interface_name()", so the controller sees
+"joint1/effort". "get_handle_name()" returns the claimed name, here
+"joint1/torque". Resource conflicts and "list_controllers" use the
+claimed name.
+
+Remapping is only supported for the "INDIVIDUAL" and
+"INDIVIDUAL_BEST_EFFORT" interface configuration types; for
+"INDIVIDUAL_BEST_EFFORT" the availability of the target is checked.
+Configuring the controller fails if an entry is malformed (the target
+must be "<prefix>/<interface>"), an interface is remapped twice, a
+remapped name is not requested by the controller, two requested names
+resolve to the same interface, or the controller uses the "ALL" or
+"REGEX" configuration type. Swapping two requested interfaces is
+allowed. The data type of the target is not checked; make sure it is
+the one the controller expects.
 
 
 Determinism
@@ -10357,6 +10427,11 @@ controller_manager
 * Controllers without chain relationships are now updated in the order
   they were loaded, instead of an unspecified order. (#3781)
 
+* Controllers can remap the interfaces they claim with the
+  "remap.command_interfaces" and "remap.state_interfaces" parameters,
+  e.g. ""joint1/effort:=joint1/torque"", without changes in the
+  controller. See controller_manager for details. (#3880)
+
 * "hardware_spawner" now exits with a nonzero status if any requested
   component is missing or fails to reach the requested state. It still
   attempts the remaining components. (#3779)
@@ -10388,6 +10463,13 @@ hardware_interface
 * The lifecycle ID is cached internally in the controller to avoid
   calls to get_lifecycle_state() in the real-time control loop.
   (#2884)
+
+* "LoanedCommandInterface" and "LoanedStateInterface" can be loaned
+  under an alias name, and "ResourceManager::claim_command_interface"
+  / "claim_state_interface" have overloads taking it. "get_name()",
+  "get_prefix_name()" and "get_interface_name()" return the alias, and
+  the new "get_handle_name()" returns the name of the underlying
+  handle. This is used for interface remapping and breaks ABI. (#3880)
 
 * Handles now also support "float32", "uint8", "int8", "uint16",
   "int16", "uint32", "int32" data types in addition to double and
@@ -25682,10 +25764,11 @@ source page: doc/ros2_controllers/tricycle_controller/doc/userdoc.txt
 tricycle_controller
 *******************
 
-Note:
+Warning:
 
-  This controller is deprecated and will be removed in a future
-  release. Please use the tricycle_steering_controller instead.
+  This controller is deprecated and will be removed with the ROS 2
+  Makoa Mata-Mata release. Please use the tricycle_steering_controller
+  instead. See the migration guide for the necessary changes.
 
 Controller for mobile robots with a single double-actuated wheel,
 including traction and steering. An example is a tricycle robot with

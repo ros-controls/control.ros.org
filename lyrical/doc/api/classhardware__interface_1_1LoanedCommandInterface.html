@@ -103,16 +103,20 @@ Public Member Functions</h2></td></tr>
 &#160;</td><td class="memItemRight" valign="bottom"><b>LoanedCommandInterface</b> (CommandInterface::SharedPtr command_interface)</td></tr>
 <tr class="memitem:aa34e0f134164f22ed85be15b76911a95" id="r_aa34e0f134164f22ed85be15b76911a95"><td class="memItemLeft" align="right" valign="top"><a id="aa34e0f134164f22ed85be15b76911a95" name="aa34e0f134164f22ed85be15b76911a95"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>LoanedCommandInterface</b> (CommandInterface::SharedPtr command_interface, Deleter &amp;&amp;deleter)</td></tr>
+<tr class="memitem:a44cd37eb20c6969641749081d6a7c5f3" id="r_a44cd37eb20c6969641749081d6a7c5f3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a44cd37eb20c6969641749081d6a7c5f3">LoanedCommandInterface</a> (CommandInterface::SharedPtr command_interface, const std::string &amp;alias_name, Deleter &amp;&amp;deleter)</td></tr>
+<tr class="memdesc:a44cd37eb20c6969641749081d6a7c5f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loan <code class="param">command_interface</code> to a controller under the name <code class="param">alias_name</code>.  <br /></td></tr>
 <tr class="memitem:ad7e05a764ef6c3436ffb6e3cd977a6fe" id="r_ad7e05a764ef6c3436ffb6e3cd977a6fe"><td class="memItemLeft" align="right" valign="top"><a id="ad7e05a764ef6c3436ffb6e3cd977a6fe" name="ad7e05a764ef6c3436ffb6e3cd977a6fe"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>LoanedCommandInterface</b> (const LoanedCommandInterface &amp;other)=delete</td></tr>
 <tr class="memitem:a99ac4c93645c471eecf5ce4506caafd3" id="r_a99ac4c93645c471eecf5ce4506caafd3"><td class="memItemLeft" align="right" valign="top"><a id="a99ac4c93645c471eecf5ce4506caafd3" name="a99ac4c93645c471eecf5ce4506caafd3"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>LoanedCommandInterface</b> (LoanedCommandInterface &amp;&amp;other)=default</td></tr>
-<tr class="memitem:aa441b3d4ab2dfbef3818f2a4a7149237" id="r_aa441b3d4ab2dfbef3818f2a4a7149237"><td class="memItemLeft" align="right" valign="top"><a id="aa441b3d4ab2dfbef3818f2a4a7149237" name="aa441b3d4ab2dfbef3818f2a4a7149237"></a>
-const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>get_name</b> () const</td></tr>
+<tr class="memitem:aa441b3d4ab2dfbef3818f2a4a7149237" id="r_aa441b3d4ab2dfbef3818f2a4a7149237"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa441b3d4ab2dfbef3818f2a4a7149237">get_name</a> () const</td></tr>
 <tr class="memitem:aa7cd29efbfee2070beb8a019c742f246" id="r_aa7cd29efbfee2070beb8a019c742f246"><td class="memItemLeft" align="right" valign="top"><a id="aa7cd29efbfee2070beb8a019c742f246" name="aa7cd29efbfee2070beb8a019c742f246"></a>
 const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>get_interface_name</b> () const</td></tr>
 <tr class="memitem:a3dd112cbfa716c2a5a63f8774226977a" id="r_a3dd112cbfa716c2a5a63f8774226977a"><td class="memItemLeft" align="right" valign="top"><a id="a3dd112cbfa716c2a5a63f8774226977a" name="a3dd112cbfa716c2a5a63f8774226977a"></a>
 const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>get_prefix_name</b> () const</td></tr>
+<tr class="memitem:a59b4149fbdaee67e436858cf1eb26b88" id="r_a59b4149fbdaee67e436858cf1eb26b88"><td class="memItemLeft" align="right" valign="top"><a id="a59b4149fbdaee67e436858cf1eb26b88" name="a59b4149fbdaee67e436858cf1eb26b88"></a>
+const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>get_handle_name</b> () const</td></tr>
+<tr class="memdesc:a59b4149fbdaee67e436858cf1eb26b88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name of the underlying handle that is actually read or written. <br /></td></tr>
 <tr class="memitem:a0e4d08e1ef364dd537022a8b02f0b7ba" id="r_a0e4d08e1ef364dd537022a8b02f0b7ba"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a0e4d08e1ef364dd537022a8b02f0b7ba template"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0e4d08e1ef364dd537022a8b02f0b7ba">set_value</a> (const T &amp;value, unsigned int max_tries=10)</td></tr>
 <tr class="memdesc:a0e4d08e1ef364dd537022a8b02f0b7ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the value of the command interface.  <br /></td></tr>
@@ -130,9 +134,61 @@ Protected Attributes</h2></td></tr>
 CommandInterface::SharedPtr&#160;</td><td class="memItemRight" valign="bottom"><b>command_interface_</b></td></tr>
 <tr class="memitem:af1ecb5212a943e641107ea8392a39f59" id="r_af1ecb5212a943e641107ea8392a39f59"><td class="memItemLeft" align="right" valign="top"><a id="af1ecb5212a943e641107ea8392a39f59" name="af1ecb5212a943e641107ea8392a39f59"></a>
 std::string&#160;</td><td class="memItemRight" valign="bottom"><b>interface_name_</b></td></tr>
+<tr class="memitem:a67106f5fa8635493a03f835701e4f453" id="r_a67106f5fa8635493a03f835701e4f453"><td class="memItemLeft" align="right" valign="top"><a id="a67106f5fa8635493a03f835701e4f453" name="a67106f5fa8635493a03f835701e4f453"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_alias_</b> = false</td></tr>
+<tr class="memitem:ad830ff03df5f3b1e0f2531b2ff64aec3" id="r_ad830ff03df5f3b1e0f2531b2ff64aec3"><td class="memItemLeft" align="right" valign="top"><a id="ad830ff03df5f3b1e0f2531b2ff64aec3" name="ad830ff03df5f3b1e0f2531b2ff64aec3"></a>
+std::string&#160;</td><td class="memItemRight" valign="bottom"><b>prefix_name_</b></td></tr>
+<tr class="memitem:ab5d09a3957f12812f1f5fa35bdcc0558" id="r_ab5d09a3957f12812f1f5fa35bdcc0558"><td class="memItemLeft" align="right" valign="top"><a id="ab5d09a3957f12812f1f5fa35bdcc0558" name="ab5d09a3957f12812f1f5fa35bdcc0558"></a>
+std::string&#160;</td><td class="memItemRight" valign="bottom"><b>short_interface_name_</b></td></tr>
 <tr class="memitem:a7024db9dd7579b6c8e9147a57fe85117" id="r_a7024db9dd7579b6c8e9147a57fe85117"><td class="memItemLeft" align="right" valign="top"><a id="a7024db9dd7579b6c8e9147a57fe85117" name="a7024db9dd7579b6c8e9147a57fe85117"></a>
 Deleter&#160;</td><td class="memItemRight" valign="bottom"><b>deleter_</b></td></tr>
 </table>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a44cd37eb20c6969641749081d6a7c5f3" name="a44cd37eb20c6969641749081d6a7c5f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44cd37eb20c6969641749081d6a7c5f3">&#9670;&#160;</a></span>LoanedCommandInterface()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">hardware_interface::LoanedCommandInterface::LoanedCommandInterface </td>
+          <td>(</td>
+          <td class="paramtype">CommandInterface::SharedPtr</td>          <td class="paramname"><span class="paramname"><em>command_interface</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>alias_name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Deleter &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>deleter</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Loan <code class="param">command_interface</code> to a controller under the name <code class="param">alias_name</code>. </p>
+<p><a class="el" href="#aa441b3d4ab2dfbef3818f2a4a7149237">get_name()</a>, get_prefix_name() and get_interface_name() report <code class="param">alias_name</code>, so a controller that asked for "joint1/effort" finds its loan even when the controller manager remapped it to "joint1/torque". Values are read from and written to <code class="param">command_interface</code>. If <code class="param">alias_name</code> differs from the handle name, the prefix and interface name are split at its last '/'.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">command_interface</td><td>The underlying handle. </td></tr>
+    <tr><td class="paramname">alias_name</td><td>The full name the controller requested. </td></tr>
+    <tr><td class="paramname">deleter</td><td>Called on destruction to release the claim. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a7f5ae30d89efa8c8d4dc52170b66233f" name="a7f5ae30d89efa8c8d4dc52170b66233f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7f5ae30d89efa8c8d4dc52170b66233f">&#9670;&#160;</a></span>get_data_type()</h2>
@@ -159,6 +215,32 @@ Deleter&#160;</td><td class="memItemRight" valign="bottom"><b>deleter_</b></td><
 
 <p>Get the data type of the command interface. </p>
 <dl class="section return"><dt>Returns</dt><dd>The data type of the command interface. </dd></dl>
+
+</div>
+</div>
+<a id="aa441b3d4ab2dfbef3818f2a4a7149237" name="aa441b3d4ab2dfbef3818f2a4a7149237"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa441b3d4ab2dfbef3818f2a4a7149237">&#9670;&#160;</a></span>get_name()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string &amp; hardware_interface::LoanedCommandInterface::get_name </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Name of the interface as the controller requested it; differs from <a class="el" href="#a59b4149fbdaee67e436858cf1eb26b88" title="Name of the underlying handle that is actually read or written.">get_handle_name()</a> when remapped. </p>
 
 </div>
 </div>

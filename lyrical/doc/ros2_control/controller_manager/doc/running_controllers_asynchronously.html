@@ -158,6 +158,12 @@ and can be set in the controller’s configuration, e.g., to run it asynchronous
 <p>Read only: True</p>
 <p>Default:  “”</p>
 </dd>
+<dt>remap.command_interfaces (string_array)</dt><dd><p>Command interfaces the controller manager claims in place of the ones the controller requests, as entries <code class="docutils literal notranslate"><span class="pre">&lt;requested&gt;:=&lt;prefix&gt;/&lt;interface&gt;</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">joint1/effort:=joint1/torque</span></code>. Malformed entries or a requested interface listed more than once make the configure transition fail. Read during the configure transition.</p>
+<p>Default:  {}</p>
+</dd>
+<dt>remap.state_interfaces (string_array)</dt><dd><p>Same as <code class="docutils literal notranslate"><span class="pre">remap.command_interfaces</span></code>, for state interfaces.</p>
+<p>Default:  {}</p>
+</dd>
 </dl>
 <p>Additional thread parameters can be set under the <code class="docutils literal notranslate"><span class="pre">async_parameters</span></code> namespace:</p>
 <ul class="simple">
