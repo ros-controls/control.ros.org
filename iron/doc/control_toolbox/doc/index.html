@@ -158,6 +158,7 @@
 <ul class="simple">
 <li><p>If <code class="docutils literal notranslate"><span class="pre">d_gain</span></code> is not zero: trk<sub>tc</sub> = √(d<sub>gain</sub> / i<sub>gain</sub>)</p></li>
 <li><p>If <code class="docutils literal notranslate"><span class="pre">d_gain</span></code> is zero: trk<sub>tc</sub> = p<sub>gain</sub> / i<sub>gain</sub></p></li>
+<li><p>If <code class="docutils literal notranslate"><span class="pre">p_gain</span></code> and <code class="docutils literal notranslate"><span class="pre">d_gain</span></code> are both zero: trk<sub>tc</sub> = dt</p></li>
 </ul>
 </li>
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">CONDITIONAL_INTEGRATION</span></code></strong>: In this strategy, the integral term is only updated when the controller is not in saturation or when the error has a sign that would lead the controller out of saturation. Specifically, the integral term is frozen (not updated) if the controller output is saturated and the error has the same sign as the saturated output. This prevents further accumulation of the integral term in the direction of saturation.</p>

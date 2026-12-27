@@ -101,7 +101,7 @@ General discussions
 
 ======================================================================
 
-Built on 2026-12-26 at 05:35 GMT
+Built on 2026-12-27 at 05:38 GMT
 
 
 
@@ -742,6 +742,8 @@ sluggish response once the error changes direction. The
 
   * If "d_gain" is zero: trktc = pgain / igain
 
+  * If "p_gain" and "d_gain" are both zero: trktc = dt
+
 * **"CONDITIONAL_INTEGRATION"**: In this strategy, the integral term
   is only updated when the controller is not in saturation or when the
   error has a sign that would lead the controller out of saturation.
@@ -1009,6 +1011,10 @@ Pid/PidROS
 * Added a constructor argument to "PidROS" to control if the PID state
   publisher is initially active or not. Can be changed during runtime
   by using  "activate_state_publisher" parameter. (#431).
+
+* An integral-only "Pid" with the "back_calculation" anti-windup
+  strategy and the default "tracking_time_constant" no longer returns
+  NaN.
 
 
 Filters
@@ -7968,6 +7974,25 @@ handle_exceptions (bool)
 
    Default:  true
 
+publish_introspection_data (bool)
+   If true, the registered variables, e.g., all state and command
+   interfaces, are published on the "~/introspection_data" topics. Set
+   to false to save CPU time.
+
+   Read only: True
+
+   Default:  true
+
+publish_statistics (bool)
+   If true, the execution time and periodicity statistics of the
+   controller manager, controllers and hardware components are
+   published on the "~/statistics" topics. Set to false to save CPU
+   time. The "/diagnostics" topic is not affected.
+
+   Read only: True
+
+   Default:  true
+
 hardware_components_initial_state
    Map of parameters for controlled lifecycle management of hardware
    components. The names of the components are defined as attribute of
@@ -8470,6 +8495,8 @@ overruns.print_warnings (bool)
          unconfigured: '{}'
        overruns:
          print_warnings: ''
+       publish_introspection_data: true
+       publish_statistics: true
        update_rate: 100.0
 
 
@@ -9649,9 +9676,9 @@ registered variables. This topic contains the values of the variables
 registered.
 
 The topics "~/introspection_data/full" and
-"~/introspection_data/values" are always published on every update
-cycle asynchronously, provided that there is at least one subscriber
-to these topics.
+"~/introspection_data/values" are published on every update cycle
+asynchronously, provided that there is at least one subscriber to
+these topics (see Disabling the publishing to turn this off).
 
 The topic "~/introspection_data/full" can be used to integrate with
 your custom visualization tools or to track the variables from the
@@ -9688,6 +9715,25 @@ This topic is mainly used to introspect the behaviour of the realtime
 loops. This is very crucial for hardware that needs to meet strict
 deadlines and also to understand which component of the ecosystem is
 consuming more time in the realtime loop.
+
+
+Disabling the publishing
+========================
+
+Copying the registered values in every cycle takes time in the
+realtime loop, and each publisher thread uses some CPU even without
+subscribers. On small targets, turn off what you don't need with the
+"controller_manager" parameters "publish_introspection_data" and
+"publish_statistics". Both are "true" by default and can only be set
+at startup.
+
+   controller_manager:
+     ros__parameters:
+       publish_introspection_data: false  # ~/introspection_data topics
+       publish_statistics: false          # ~/statistics topics
+
+The topics are still advertised, but nothing is published on them. The
+"/diagnostics" topic is not affected.
 
 
 How to introspect internal variables of controllers and hardware components
@@ -10456,6 +10502,12 @@ controller_manager
   "launch_testing_ros" and "launch_testing". See the migration guide.
   (#3819)
 
+* New parameters "publish_introspection_data" and "publish_statistics"
+  turn off the publishing on the "~/introspection_data" and
+  "~/statistics" topics, which saves time in the real-time loop and
+  the CPU usage of the publisher threads. Both are "true" by default.
+  (#3953)
+
 
 hardware_interface
 ==================
@@ -10520,6 +10572,10 @@ hardware_interface
   SDFormat and the Gazebo libraries. If an SDF robot description fails
   to parse, the error now points to "sdformat_urdf". See the migration
   guide if you use SDF descriptions without "gz_ros2_control". (#3820)
+
+* "ros2_control_node" no longer aborts when loading the hardware fails
+  after some interfaces were already imported. It keeps waiting for a
+  corrected robot description. (#3940)
 
 
 joint_limits
@@ -20625,6 +20681,10 @@ battery_state_broadcaster
 =========================
 
 * 🚀 The battery_state_broadcaster was added 🎉 (#1888).
+
+* Fixed "capacity" and "design_capacity" in "~/battery_state"
+  resetting to "0.0" after deactivating and reactivating the
+  broadcaster.
 
 
 state_interfaces_broadcaster
