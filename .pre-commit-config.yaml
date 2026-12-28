@@ -58,3 +58,13 @@ repos:
       - id: codespell
         args: ['--write-changes', '--ignore-words-list=ist']
         exclude: CHANGELOG\.rst|\.(svg|pyc|drawio|po)$
+
+  # Keep the llms files in sync with the versions in conf.py
+  - repo: local
+    hooks:
+      - id: llms-txt
+        name: llms-txt
+        entry: python3 make_help_scripts/test_llms_txt.py
+        language: system
+        pass_filenames: false
+        files: ^(conf\.py|_static/llms\.txt|make_help_scripts/(generate|test)_llms.*\.py)$
