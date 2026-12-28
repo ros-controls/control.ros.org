@@ -2,8 +2,11 @@
 """Check that the published llms files match the versions configured in conf.py."""
 
 import re
+import tempfile
 import unittest
 from pathlib import Path
+
+from generate_llms_full import stitch_text_file
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 LLMS_TXT = (BASE_DIR / "_static" / "llms.txt").read_text(encoding="utf-8")
@@ -23,6 +26,12 @@ class TestLlmsTxt(unittest.TestCase):
     def test_full_documentation_link_is_absolute(self):
         # llms.txt is copied into every version folder, llms-full.txt exists only at the site root
         self.assertIn("(https://control.ros.org/llms-full.txt)", LLMS_TXT)
+
+    def test_full_documentation_names_its_version(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "llms-full.txt"
+            stitch_text_file(tmp, str(output))
+            self.assertIn("Rolling", output.read_text(encoding="utf-8").splitlines()[0])
 
 
 if __name__ == "__main__":
