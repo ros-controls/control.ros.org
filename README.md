@@ -86,6 +86,10 @@ conf.py
 * Add/remove whitelisting: smv_branch_whitelist,smv_released_pattern, ...
 * possibly add your version/branch to: distro_full_names and branch_distro (in smv_rewrite_configs)
 
+_static/llms.txt
+
+* Update the list of supported versions. The pre-commit hook `llms-txt` checks it against `smv_latest_version` and `smv_eol_versions`.
+
 deploy_defines
 
 * Change branch_version

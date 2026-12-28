@@ -7,7 +7,7 @@ def stitch_text_file(source_dir, output_file):
     if output_dir:
         os.makedirs(output_dir, exist_ok=True)
     with open(output_file, 'w', encoding = 'utf-8') as outfile:
-        outfile.write("# ROS 2 Control Full Documentation\n\n")
+        outfile.write("# ROS 2 Control Full Documentation (Rolling)\n\n")
         for root, dirs, files in os.walk(source_dir):
             dirs.sort()
             for file in sorted(files):
