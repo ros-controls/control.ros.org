@@ -248,15 +248,14 @@ repos = {
     "zenbedded_demos": {
         "url": "https://github.com/ros-controls/zenbedded_demos",
         "branch_version": {
-            # rename docs to master once its merged to master
-            "foxy": "docs",
-            "galactic": "docs",
-            "humble": "docs",
-            "iron": "docs",
-            "jazzy": "docs",
-            "kilted": "docs",
-            "lyrical": "docs",
-            "rolling": "docs"
+            "foxy": "master",
+            "galactic": "master",
+            "humble": "master",
+            "iron": "master",
+            "jazzy": "master",
+            "kilted": "master",
+            "lyrical": "master",
+            "rolling": "master"
         },
         "pr": os.environ.get('ZENBEDDED_DEMOS_INTEGRATION_PR')
     }
