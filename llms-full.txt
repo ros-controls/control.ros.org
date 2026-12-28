@@ -101,7 +101,7 @@ General discussions
 
 ======================================================================
 
-Built on 2026-12-27 at 05:38 GMT
+Built on 2026-12-28 at 06:05 GMT
 
 
 
@@ -20870,6 +20870,9 @@ pid_controller
   reset the commands to 0.0 when the controller is deactivated.
   (#2602).
 
+* Made parameter "use_external_measured_states" read-only so it cannot
+  be changed after initialization (#2890).
+
 
 steering_controllers_library
 ============================
@@ -22073,10 +22076,10 @@ parameter settings:
 
 2. No defined "joints" parameter and "use_urdf_to_filter" set to
    "true":
-      The order of the joints in the message is the same as the order
-      of the joints in the URDF file, which is inherited from the
-      loaded URDF model and independent of the order in the
-      *ros2_control* tag.
+      The joints in the message are ordered alphabetically by name,
+      independent of their order in the URDF file and in the
+      "ros2_control" tag. Set the "joints" and "interfaces" parameters
+      if you need a specific order.
 
 3. Defined "joints" parameter along with "interfaces" parameter:
       The order of the joints in the message is the same as the order
@@ -24845,6 +24848,8 @@ reset_commands_at_deactivation (bool)
 use_external_measured_states (bool)
    Use external states from a topic instead from state interfaces.
 
+   Read only: True
+
    Default:  false
 
 gains.<dof_names>.p (double)
@@ -25086,6 +25091,20 @@ folder (standalone):
 
        gains:
          joint1: {p: 1.0, i: 2.0, d: 3.0, u_clamp_max: 5.0, u_clamp_min: -5.0}
+
+   test_pid_controller_external_measured_states:
+     ros__parameters:
+       dof_names:
+         - joint1
+
+       command_interface: position
+
+       reference_and_state_interfaces: ["position"]
+
+       use_external_measured_states: true
+
+       gains:
+         joint1: {p: 1.0, i: 0.0, d: 0.0}
 
 or as preceding controller:
 
