@@ -244,5 +244,19 @@ repos = {
             "rolling": "master"
         },
         "pr": os.environ.get('ZEPHYR_ZENOH_INTEGRATION_PR')
+    },
+    "zenbedded_demos": {
+        "url": "https://github.com/ros-controls/zenbedded_demos",
+        "branch_version": {
+            "foxy": "master",
+            "galactic": "master",
+            "humble": "master",
+            "iron": "master",
+            "jazzy": "master",
+            "kilted": "master",
+            "lyrical": "master",
+            "rolling": "master"
+        },
+        "pr": os.environ.get('ZENBEDDED_DEMOS_INTEGRATION_PR')
     }
 }
