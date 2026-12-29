@@ -67,6 +67,7 @@
 <li class="toctree-l2 current"><a class="reference internal" href="../../migration/migration.html#between-different-ros-2-distributions">Between different ROS 2 distributions</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../../ros2_control/doc/migration.html">ros2_control</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">ros2_controllers</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#general">General</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#joint-state-broadcaster">joint_state_broadcaster</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#effort-controllers">effort_controllers</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#joint-trajectory-controller">joint_trajectory_controller</a></li>
@@ -135,6 +136,28 @@
   <section id="migration-guides-kilted-kaiju-to-lyrical-luth">
 <h1>Migration Guides: Kilted Kaiju to Lyrical Luth<a class="headerlink" href="#migration-guides-kilted-kaiju-to-lyrical-luth" title="Link to this heading"></a></h1>
 <p>This list summarizes important changes between Kilted Kaiju (previous) and Lyrical Luth (current) releases, where changes to user code might be necessary.</p>
+<section id="general">
+<h2>General<a class="headerlink" href="#general" title="Link to this heading"></a></h2>
+<ul>
+<li><p>The controllers no longer export <code class="docutils literal notranslate"><span class="pre">generate_parameter_library</span></code> to downstream packages: they depend on it only at build time and on <code class="docutils literal notranslate"><span class="pre">generate_parameter_library_runtime_cpp</span></code> at runtime, so that the code generator is not installed on the target system. Packages that call <code class="docutils literal notranslate"><span class="pre">generate_parameter_library()</span></code> have to add <code class="docutils literal notranslate"><span class="pre">find_package(generate_parameter_library</span> <span class="pre">REQUIRED)</span></code> and the dependency in their <code class="docutils literal notranslate"><span class="pre">package.xml</span></code> themselves, see the <a class="reference external" href="https://github.com/ros-tooling/generate_parameter_library#readme">generate_parameter_library README</a>. (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/pull/2846">#2846</a>)</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="c"># Old: generate_parameter_library was found through e.g. steering_controllers_library</span>
+<span class="nb">find_package</span><span class="p">(</span><span class="s">steering_controllers_library</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+<span class="nb">generate_parameter_library</span><span class="p">(</span><span class="s">my_controller_parameters</span><span class="w"> </span><span class="s">src/my_controller_parameters.yaml</span><span class="p">)</span>
+
+<span class="c"># New</span>
+<span class="nb">find_package</span><span class="p">(</span><span class="s">steering_controllers_library</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+<span class="nb">find_package</span><span class="p">(</span><span class="s">generate_parameter_library</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+<span class="nb">generate_parameter_library</span><span class="p">(</span><span class="s">my_controller_parameters</span><span class="w"> </span><span class="s">src/my_controller_parameters.yaml</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="cm">&lt;!-- New: add to package.xml --&gt;</span>
+<span class="nt">&lt;build_depend&gt;</span>generate_parameter_library<span class="nt">&lt;/build_depend&gt;</span>
+<span class="nt">&lt;depend&gt;</span>generate_parameter_library_runtime_cpp<span class="nt">&lt;/depend&gt;</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="joint-state-broadcaster">
 <h2>joint_state_broadcaster<a class="headerlink" href="#joint-state-broadcaster" title="Link to this heading"></a></h2>
 <ul class="simple">
