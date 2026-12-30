@@ -101,7 +101,7 @@ General discussions
 
 ======================================================================
 
-Built on 2026-12-29 at 05:45 GMT
+Built on 2026-12-30 at 05:39 GMT
 
 
 
@@ -17622,7 +17622,10 @@ lifetime for the controller, hence memory that exists for the lifetime
 of the controller should be allocated. Additionally, the parameter
 values for "joints", "command_interfaces" and "state_interfaces"
 should be declared and accessed. Those parameter values are required
-for the next two methods.
+for the next two methods. The example declares them with
+generate_parameter_library from
+"controller/r6bot_controller_parameters.yaml", which also documents
+them and makes "ros2 param describe" show their descriptions.
 
    using CallbackReturn = rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn;
 
@@ -18474,6 +18477,9 @@ folder:
 
 Topics
 ------
+
+References received on the input topics while the controller is not
+active are ignored.
 
 ~/joint_references (input topic)
 [trajectory_msgs::msg::JointTrajectoryPoint]
@@ -20086,6 +20092,22 @@ joint_state_broadcaster
   * pal_statistics for flexible runtime statistics publishing
 
 
+range_sensor_broadcaster
+========================
+
+* Invalid sensor metadata is now rejected: "radiation_type" must be
+  "0" or "1", "field_of_view" and "variance" must not be negative, and
+  "min_range" must not exceed "max_range". (#2777) Set both limits if
+  "max_range" is below the default "min_range" of "0.52":
+
+     # Old: accepted, but min_range (default 0.52) is greater than max_range
+     max_range: 0.3
+
+     # New
+     min_range: 0.02
+     max_range: 0.3
+
+
 effort_controllers
 ==================
 
@@ -20763,6 +20785,20 @@ force_torque_sensor_broadcaster
   data in their preferred coordinate frames. (#2021).
 
 
+gps_sensor_broadcaster
+======================
+
+* Made parameter "frame_id" read-only so it cannot be changed after
+  initialization. Set it when loading the controller. (#2858).
+
+
+pose_broadcaster
+================
+
+* Made parameter "frame_id" read-only so it cannot be changed after
+  initialization. Set it when loading the controller. (#2858).
+
+
 diff_drive_controller
 =====================
 
@@ -20811,6 +20847,14 @@ joint_state_broadcaster
 
 * "dynamic_joint_states" is not published anymore, and the parameter
   "publish_dynamic_joint_states" was removed.(#2187)
+
+
+range_sensor_broadcaster
+========================
+
+* Configuration rejects an unknown radiation type, a negative field of
+  view, negative variance, or a minimum range greater than the maximum
+  range. (#2777)
 
 
 omni_wheel_drive_controller
@@ -21755,6 +21799,8 @@ sensor_name (string)
 
 frame_id (string)
    Sensor's frame_id in which values are published.
+
+   Read only: True
 
    Default:  ""
 
@@ -24556,7 +24602,7 @@ enable_odom_tf (bool)
 
 cmd_vel_timeout (double)
    Timeout in seconds, after which input command on "~/cmd_vel" topic
-   is considered stale.
+   is considered stale. A value of 0.0 disables the timeout.
 
    Read only: True
 
@@ -25204,6 +25250,8 @@ List of parameters
 frame_id (string)
    frame_id in which values are published
 
+   Read only: True
+
    Default:  ""
 
    Constraints:
@@ -25290,10 +25338,18 @@ radiation_type (int)
 
    Default:  0
 
+   Constraints:
+
+      * one of the specified values: [0, 1]
+
 field_of_view (double)
    The size of the arc that the distance reading is valid for [rad]
 
    Default:  0.52
+
+   Constraints:
+
+      * greater than or equal to 0.0
 
 min_range (double)
    Minimum range value [m]
@@ -25309,6 +25365,10 @@ variance (double)
    Variance of the range value
 
    Default:  0.0
+
+   Constraints:
+
+      * greater than or equal to 0.0
 
 
 An example parameter file

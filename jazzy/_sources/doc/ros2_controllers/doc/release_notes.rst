@@ -18,6 +18,14 @@ state_interfaces_broadcaster
 *********************************
 * 🚀 The state_interfaces_broadcaster was added 🎉 (`#2006 <https://github.com/ros-controls/ros2_controllers/pull/2006>`_).
 
+gps_sensor_broadcaster
+**********************
+* Made parameter ``frame_id`` read-only so it cannot be changed after initialization. Set it when loading the controller. (`#2858 <https://github.com/ros-controls/ros2_controllers/pull/2858>`_).
+
+pose_broadcaster
+****************
+* Made parameter ``frame_id`` read-only so it cannot be changed after initialization. Set it when loading the controller. (`#2858 <https://github.com/ros-controls/ros2_controllers/pull/2858>`_).
+
 diff_drive_controller
 *****************************
 * The twist message on ``~/cmd_vel`` is now required to be of stamped type (`#812 <https://github.com/ros-controls/ros2_controllers/pull/812>`_).
@@ -37,6 +45,10 @@ joint_state_broadcaster
 ************************
 * Make all parameters read-only (the never got re-evaluated after initialization anyways). (`#2064 <https://github.com/ros-controls/ros2_controllers/pull/2064>`_)
 * Added parameter ``publish_dynamic_joint_states`` to enable/disable publishing of dynamic joint states. (`#2064 <https://github.com/ros-controls/ros2_controllers/pull/2064>`_)
+
+range_sensor_broadcaster
+*************************
+* Configuration rejects an unknown radiation type, a negative field of view, negative variance, or a minimum range greater than the maximum range. (`#2777 <https://github.com/ros-controls/ros2_controllers/pull/2777>`_)
 
 joint_trajectory_controller
 *****************************

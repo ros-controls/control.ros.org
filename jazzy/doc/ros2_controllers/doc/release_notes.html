@@ -67,10 +67,13 @@
 <li class="toctree-l3"><a class="reference internal" href="#admittance-controller">admittance_controller</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#battery-state-broadcaster">battery_state_broadcaster</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#state-interfaces-broadcaster">state_interfaces_broadcaster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gps-sensor-broadcaster">gps_sensor_broadcaster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pose-broadcaster">pose_broadcaster</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#diff-drive-controller">diff_drive_controller</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#gripper-action-controller">gripper_action_controller</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#chained-filter-controller">chained_filter_controller</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#joint-state-broadcaster">joint_state_broadcaster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#range-sensor-broadcaster">range_sensor_broadcaster</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#joint-trajectory-controller">joint_trajectory_controller</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#mecanum-drive-controller">mecanum_drive_controller</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#parallel-gripper-action-controller">parallel_gripper_action_controller</a></li>
@@ -159,6 +162,18 @@
 <li><p>🚀 The state_interfaces_broadcaster was added 🎉 (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/pull/2006">#2006</a>).</p></li>
 </ul>
 </section>
+<section id="gps-sensor-broadcaster">
+<h2>gps_sensor_broadcaster<a class="headerlink" href="#gps-sensor-broadcaster" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Made parameter <code class="docutils literal notranslate"><span class="pre">frame_id</span></code> read-only so it cannot be changed after initialization. Set it when loading the controller. (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/pull/2858">#2858</a>).</p></li>
+</ul>
+</section>
+<section id="pose-broadcaster">
+<h2>pose_broadcaster<a class="headerlink" href="#pose-broadcaster" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Made parameter <code class="docutils literal notranslate"><span class="pre">frame_id</span></code> read-only so it cannot be changed after initialization. Set it when loading the controller. (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/pull/2858">#2858</a>).</p></li>
+</ul>
+</section>
 <section id="diff-drive-controller">
 <h2>diff_drive_controller<a class="headerlink" href="#diff-drive-controller" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -183,6 +198,12 @@
 <ul class="simple">
 <li><p>Make all parameters read-only (the never got re-evaluated after initialization anyways). (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/pull/2064">#2064</a>)</p></li>
 <li><p>Added parameter <code class="docutils literal notranslate"><span class="pre">publish_dynamic_joint_states</span></code> to enable/disable publishing of dynamic joint states. (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/pull/2064">#2064</a>)</p></li>
+</ul>
+</section>
+<section id="range-sensor-broadcaster">
+<h2>range_sensor_broadcaster<a class="headerlink" href="#range-sensor-broadcaster" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Configuration rejects an unknown radiation type, a negative field of view, negative variance, or a minimum range greater than the maximum range. (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/pull/2777">#2777</a>)</p></li>
 </ul>
 </section>
 <section id="joint-trajectory-controller">
