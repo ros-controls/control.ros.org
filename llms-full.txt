@@ -101,7 +101,7 @@ General discussions
 
 ======================================================================
 
-Built on 2026-12-31 at 05:38 GMT
+Built on 2027-01-01 at 05:38 GMT
 
 
 
@@ -10423,6 +10423,11 @@ controller_interface
   description and are documented in the controller_manager user doc.
   The deprecated "thread_priority" controller parameter is removed.
   (#3782)
+
+* Raising a controller's "update_rate" again after lowering it now
+  takes effect on cleanup and configure. The rate is capped to the
+  controller manager's rate instead of the controller's previous rate.
+  (#3937)
 
 
 controller_manager

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Humble to Jazzy &mdash; ROS2_Control: Jazzy Dec 2026 documentation</title>
+  <title>Humble to Jazzy &mdash; ROS2_Control: Jazzy Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -19,7 +19,7 @@
     <link rel="canonical" href="https://control.ros.org/rolling//jazzy/doc/ros2_control/doc/release_notes.html" />
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../_static/documentation_options.js?v=afb0ffe5"></script>
       <script src="../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -165,6 +165,7 @@
 <code class="docutils literal notranslate"><span class="pre">REGEX</span></code> entries may mix plain interface names with patterns, and an interface matched by several entries is claimed only once. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3810">#3810</a>)</p></li>
 <li><p>Added new methods <code class="docutils literal notranslate"><span class="pre">on_export_state_interfaces_list</span></code> and <code class="docutils literal notranslate"><span class="pre">on_export_reference_interfaces_list</span></code> are added exporting the interface pointers for chainable controller. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/2988">#2988</a>)</p></li>
 <li><p>The controller parameters <code class="docutils literal notranslate"><span class="pre">update_rate</span></code>, <code class="docutils literal notranslate"><span class="pre">is_async</span></code>, <code class="docutils literal notranslate"><span class="pre">thread_priority</span></code> and the new read-only <code class="docutils literal notranslate"><span class="pre">type</span></code> are now declared via <code class="docutils literal notranslate"><span class="pre">generate_parameter_library</span></code>, so they come with a description and are documented in the <a class="reference internal" href="../controller_manager/doc/userdoc.html#controller-parameters"><span class="std std-ref">controller_manager user doc</span></a>. <code class="docutils literal notranslate"><span class="pre">type</span></code> is now a reserved parameter name: controllers must not declare their own <code class="docutils literal notranslate"><span class="pre">type</span></code> parameter. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3782">#3782</a>)</p></li>
+<li><p>Raising a controller’s <code class="docutils literal notranslate"><span class="pre">update_rate</span></code> again after lowering it now takes effect on cleanup and configure. The rate is capped to the controller manager’s rate instead of the controller’s previous rate. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3937">#3937</a>)</p></li>
 </ul>
 </section>
 <section id="controller-manager">
@@ -412,7 +413,7 @@ It still attempts the remaining components. (<a class="reference external" href=
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
